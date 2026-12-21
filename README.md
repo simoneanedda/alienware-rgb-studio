@@ -40,10 +40,10 @@ Designed and verified on **Alienware 16 Area-51 (AA16250)** — all **134 RGB LE
 
 ### Option 1 — Debian Package (`.deb`) *(Recommended for Pop!_OS / Ubuntu / Debian)*
 
-Download `alienware-rgb-studio_1.1.0_all.deb` (or build it yourself with `./packaging/build-deb.sh`) and install:
+Download `alienware-rgb-studio_1.1.1_all.deb` (or build it yourself with `./packaging/build-deb.sh`) and install:
 
 ```bash
-sudo apt install ./alienware-rgb-studio_1.1.0_all.deb
+sudo apt install ./alienware-rgb-studio_1.1.1_all.deb
 ```
 
 This automatically installs the `/usr/bin/alienrgb` binary, application launcher and multi-resolution icon (`dev.alienrgb.Studio`), `udev` rules (reloaded immediately — no reboot needed), `alienrgb-monitor.service`, and required GTK4/Cairo dependencies.
@@ -112,7 +112,7 @@ You can flash the BIOS without Windows by copying Dell's official `.exe` onto a 
 
 ```bash
 ./packaging/build-deb.sh
-# Output: dist/alienware-rgb-studio_1.1.0_all.deb
+# Output: dist/alienware-rgb-studio_1.1.1_all.deb
 ```
 
 ---

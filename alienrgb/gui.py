@@ -422,6 +422,8 @@ class CairoCanvas(Gtk.Widget):
         self.set_vexpand(False)
         self.set_overflow(Gtk.Overflow.HIDDEN)
         self.add_css_class("canvas-frame")
+        self._surf: cairo.ImageSurface | None = None
+        self._surf_key: tuple[int, int, int] = (0, 0, 0)
 
     def _draw(self, cr: cairo.Context, width: int, height: int) -> None:
         pass
@@ -432,9 +434,17 @@ class CairoCanvas(Gtk.Widget):
         if w <= 1 or h <= 1:
             return
         scale = max(1, int(self.get_scale_factor()))
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w * scale, h * scale)
-        surf.set_device_scale(scale, scale)
+        key = (w, h, scale)
+        if self._surf is None or self._surf_key != key:
+            self._surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w * scale, h * scale)
+            self._surf.set_device_scale(scale, scale)
+            self._surf_key = key
+        surf = self._surf
         cr = cairo.Context(surf)
+        cr.save()
+        cr.set_operator(cairo.OPERATOR_CLEAR)
+        cr.paint()
+        cr.restore()
         self._draw(cr, w, h)
         surf.flush()
         tex = Gdk.MemoryTexture.new(
@@ -1098,10 +1108,29 @@ class MainWindow(Adw.ApplicationWindow):
         self._sync_all_ui()
         self._refresh_hardware_info()
 
-        # Animation preview timer (30 FPS, only draws visible animated canvas)
-        GLib.timeout_add(33, self._tick_preview)
-        # Telemetry refresh every 3 seconds
-        GLib.timeout_add_seconds(3, self._tick_telemetry)
+        # Animation preview timer (15 FPS, paused automatically when window is unfocused/hidden)
+        self._preview_timer_id: int | None = GLib.timeout_add(66, self._tick_preview)
+        # Telemetry refresh every 3 seconds (only when overview is visible & active)
+        self._telem_timer_id: int | None = GLib.timeout_add_seconds(3, self._tick_telemetry)
+        self.connect("close-request", self._on_close_request)
+        self.connect("destroy", self._on_destroy)
+
+    def _cleanup_timers(self) -> None:
+        for attr in ("_preview_timer_id", "_telem_timer_id", "_debounce_id"):
+            tid = getattr(self, attr, None)
+            if tid is not None:
+                try:
+                    GLib.source_remove(tid)
+                except Exception:
+                    pass
+                setattr(self, attr, None)
+
+    def _on_close_request(self, *_args) -> bool:
+        self._cleanup_timers()
+        return False
+
+    def _on_destroy(self, *_args) -> None:
+        self._cleanup_timers()
 
     def _toast(self, text: str) -> None:
         self.toast_overlay.add_toast(Adw.Toast.new(text))
@@ -1141,7 +1170,7 @@ class MainWindow(Adw.ApplicationWindow):
         return False
 
     def _tick_preview(self) -> bool:
-        if not self.get_visible():
+        if not self.get_visible() or not self.get_mapped() or not self.is_active():
             return True
         page = self.stack.get_visible_child_name()
         if page == "keyboard":
@@ -1158,7 +1187,7 @@ class MainWindow(Adw.ApplicationWindow):
         return True
 
     def _tick_telemetry(self) -> bool:
-        if self.get_visible() and self.stack.get_visible_child_name() == "overview":
+        if self.get_visible() and self.is_active() and self.stack.get_visible_child_name() == "overview":
             self._update_telemetry_labels()
         return True
 
@@ -2070,8 +2099,9 @@ class MainWindow(Adw.ApplicationWindow):
         self.ch_zone_switch.set_active(bool(part.get("enabled", True)))
 
         allowed = self._allowed_modes_for_zone(self.selected_zone)
-        self._ch_mode_keys = allowed
-        self.ch_mode_dd.set_model(Gtk.StringList.new([CHASSIS_MODES[k][0] for k in allowed]))
+        if allowed != self._ch_mode_keys:
+            self._ch_mode_keys = allowed
+            self.ch_mode_dd.set_model(Gtk.StringList.new([CHASSIS_MODES[k][0] for k in allowed]))
         if mode in allowed:
             self.ch_mode_dd.set_selected(allowed.index(mode))
         else:
@@ -2496,7 +2526,7 @@ class MainWindow(Adw.ApplicationWindow):
 
 class AlienRGBApp(Adw.Application):
     def __init__(self) -> None:
-        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.FLAGS_NONE)
+        super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
 
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
