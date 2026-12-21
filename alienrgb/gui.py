@@ -2526,6 +2526,8 @@ class MainWindow(Adw.ApplicationWindow):
 
 class AlienRGBApp(Adw.Application):
     def __init__(self) -> None:
+        GLib.set_prgname(APP_ID)
+        GLib.set_application_name(APP_NAME)
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.NON_UNIQUE)
 
     def do_startup(self) -> None:

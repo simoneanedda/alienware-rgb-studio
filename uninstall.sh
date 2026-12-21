@@ -19,7 +19,7 @@ if command -v systemctl >/dev/null 2>&1; then
 fi
 
 rm -rf "$APP_DIR" "$BIN_LINK" "$APPS_DIR/$APP_ID.desktop" "$APPS_DIR/alienrgb.desktop" "$SERVICE_FILE"
-rm -f "$ICON_ROOT/scalable/apps/$APP_ID.svg" "$ICON_ROOT/scalable/apps/alienrgb.svg"
+rm -f "$ICON_ROOT/scalable/apps/$APP_ID.svg" "$ICON_ROOT/scalable/apps/alienrgb.svg" "${XDG_DATA_HOME:-$HOME/.local/share}/icons/$APP_ID.png"
 for sz in 48 64 128 256 512; do
     rm -f "$ICON_ROOT/${sz}x${sz}/apps/$APP_ID.png"
 done

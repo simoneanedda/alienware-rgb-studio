@@ -19,15 +19,22 @@ install -m 0644 "$ROOT/packaging/icons/128x128/$APP_ID.png" "$APP_DIR/data/$APP_
 ln -sf "$APP_DIR/bin/alienrgb" "$BIN_DIR/alienrgb"
 
 # Install scalable SVG + multi-resolution PNG icons
+if [ ! -f "$ICON_ROOT/index.theme" ] && [ -f /usr/share/icons/hicolor/index.theme ]; then
+    install -m 0644 /usr/share/icons/hicolor/index.theme "$ICON_ROOT/index.theme"
+fi
 install -m 0644 "$ROOT/packaging/$APP_ID.svg" "$ICON_ROOT/scalable/apps/$APP_ID.svg"
+install -m 0644 "$ROOT/packaging/icons/256x256/$APP_ID.png" "${XDG_DATA_HOME:-$HOME/.local/share}/icons/$APP_ID.png"
 for sz in 48 64 128 256 512; do
     mkdir -p "$ICON_ROOT/${sz}x${sz}/apps"
     install -m 0644 "$ROOT/packaging/icons/${sz}x${sz}/$APP_ID.png" "$ICON_ROOT/${sz}x${sz}/apps/$APP_ID.png"
 done
 
-# Desktop entry (remove legacy alienrgb.desktop if present)
+# Desktop entry (remove legacy alienrgb.desktop if present; use absolute Icon path for COSMIC/Wayland reliability)
 rm -f "$APPS_DIR/alienrgb.desktop" "$ICON_ROOT/scalable/apps/alienrgb.svg"
-sed "s|^Exec=.*|Exec=$BIN_DIR/alienrgb|" "$ROOT/packaging/$APP_ID.desktop" > "$APPS_DIR/$APP_ID.desktop"
+sed -e "s|^Exec=.*|Exec=$BIN_DIR/alienrgb|" \
+    -e "s|^Icon=.*|Icon=$ICON_ROOT/256x256/apps/$APP_ID.png|" \
+    "$ROOT/packaging/$APP_ID.desktop" > "$APPS_DIR/$APP_ID.desktop"
+chmod 0644 "$APPS_DIR/$APP_ID.desktop"
 sed "s|^ExecStart=.*|ExecStart=$BIN_DIR/alienrgb monitor|" "$ROOT/packaging/alienrgb-monitor.service" > "$SYSTEMD_DIR/alienrgb-monitor.service"
 
 if command -v update-desktop-database >/dev/null 2>&1; then
