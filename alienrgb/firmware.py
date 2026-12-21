@@ -28,9 +28,9 @@ CACHE_PATH = os.path.join(CONFIG_DIR, "firmware_cache.json")
 
 # Canonical mode keys <-> labels <-> Dell sysman values <-> AWCC WMI state codes
 TP_MODES: dict[str, tuple[str, str, int]] = {
-    "always_on": ("Sempre accesa", "AlwaysOn", 1),
-    "auto_off":  ("Auto-off (10s)", "AutoOff", 2),
-    "disabled":  ("Disabilitata", "Disabled", 0),
+    "always_on": ("Always On", "AlwaysOn", 1),
+    "auto_off":  ("Auto-Off (10s)", "AutoOff", 2),
+    "disabled":  ("Disabled", "Disabled", 0),
 }
 _SYSMAN_TO_MODE = {v[1]: k for k, v in TP_MODES.items()}
 _WMI_CODE_TO_MODE = {v[2]: k for k, v in TP_MODES.items()}
@@ -174,13 +174,13 @@ def _eval_acpi_call(call_str: str) -> int:
         res = subprocess.run(["modprobe", "acpi_call"], capture_output=True, text=True)
         if res.returncode != 0 or not os.path.exists("/proc/acpi/call"):
             raise RuntimeError(
-                "Modulo kernel acpi_call non disponibile (installa acpi-call-dkms o verifica Secure Boot)."
+                "Kernel module acpi_call is unavailable (install acpi-call-dkms or check Secure Boot)."
             )
     with open("/proc/acpi/call", "w", encoding="utf-8") as fh:
         fh.write(call_str)
     raw = open("/proc/acpi/call", "r", encoding="utf-8").read().replace("\x00", "").strip()
     if raw.lower().startswith("error"):
-        raise RuntimeError(f"Errore ACPI WMAX: {raw}")
+        raise RuntimeError(f"ACPI WMAX error: {raw}")
     if raw.startswith("0x") or raw.startswith("0X"):
         return int(raw, 16)
     if raw.startswith("{"):
@@ -262,13 +262,13 @@ def root_probe_touchpad_backlight() -> dict[str, Any]:
 def root_set_touchpad_backlight(mode: str) -> dict[str, Any]:
     """Set touchpad backlight mode ('always_on', 'auto_off', 'disabled') as root."""
     if mode not in TP_MODES:
-        raise ValueError(f"Modalità touchpad non valida: {mode!r}")
+        raise ValueError(f"Invalid touchpad mode: {mode!r}")
     _label, sysman_val, wmi_code = TP_MODES[mode]
     info = root_probe_touchpad_backlight()
     if not info["supported"]:
         raise RuntimeError(
-            f"Controllo TouchpadBacklight non presente nel BIOS {info['bios_version']} "
-            "(Dell ha aggiunto il supporto su Area-51 AA16250 dal BIOS 2.2.0+)."
+            f"TouchpadBacklight control is not exposed by BIOS {info['bios_version']} "
+            "(Dell added support for Area-51 AA16250 starting with BIOS 2.2.0+)."
         )
 
     if info["backend"] == "dell-wmi-sysman":
@@ -284,11 +284,11 @@ def root_set_touchpad_backlight(mode: str) -> dict[str, Any]:
         buf_hex = f"02{wmi_code:02x}0000"
         res = _eval_acpi_call(f"{acpi_method} 0 0x{method_id:x} b{buf_hex}")
         if (res & 0xFF) != 1:
-            raise RuntimeError(f"Il firmware ha rifiutato il comando WMI TouchpadBacklightStatus (risposta: 0x{res:x})")
+            raise RuntimeError(f"Firmware rejected WMI TouchpadBacklightStatus command (response: 0x{res:x})")
         info["mode"] = mode
         return info
 
-    raise RuntimeError("Backend firmware sconosciuto")
+    raise RuntimeError("Unknown firmware backend")
 
 
 # ---------------------------------------------------------------------------
@@ -351,11 +351,11 @@ def _run_privileged(action: str, mode: str | None = None) -> dict[str, Any]:
             return root_probe_touchpad_backlight()
         if action == "set" and mode:
             return root_set_touchpad_backlight(mode)
-        raise ValueError(f"Azione non valida: {action}")
+        raise ValueError(f"Invalid action: {action}")
 
     pkexec = shutil.which("pkexec")
     if not pkexec:
-        raise RuntimeError("pkexec non trovato: esegui il comando con sudo dal terminale.")
+        raise RuntimeError("pkexec not found: run this command with sudo from a terminal.")
     cmd = [pkexec, _CLI_BIN, "_fw-touchpad", action]
     if mode:
         cmd.append(mode)
@@ -363,8 +363,8 @@ def _run_privileged(action: str, mode: str | None = None) -> dict[str, Any]:
     if proc.returncode != 0:
         err = (proc.stderr or proc.stdout or "").strip()
         if proc.returncode in (126, 127) or "dismissed" in err.lower() or "not authorized" in err.lower():
-            raise RuntimeError("Autorizzazione amministratore annullata.")
-        raise RuntimeError(err or f"Comando privilegiato fallito (codice {proc.returncode})")
+            raise RuntimeError("Administrator authentication was cancelled.")
+        raise RuntimeError(err or f"Privileged command failed (exit code {proc.returncode})")
     data = json.loads(proc.stdout.strip())
     if "error_fatal" in data:
         raise RuntimeError(data["error_fatal"])

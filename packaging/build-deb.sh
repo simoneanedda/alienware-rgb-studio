@@ -4,6 +4,7 @@ umask 022
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PKG="alienware-rgb-studio"
+APP_ID="dev.alienrgb.Studio"
 VERSION="$(python3 -c "import re; print(re.search(r'__version__\s*=\s*\"([^\"]+)\"', open('$ROOT/alienrgb/__init__.py').read()).group(1))")"
 ARCH="all"
 DIST_DIR="$ROOT/dist"
@@ -20,6 +21,7 @@ mkdir -p \
     "$STAGE/usr/bin" \
     "$STAGE/usr/share/applications" \
     "$STAGE/usr/share/icons/hicolor/scalable/apps" \
+    "$STAGE/usr/share/pixmaps" \
     "$STAGE/usr/lib/udev/rules.d" \
     "$STAGE/usr/lib/systemd/user" \
     "$STAGE/usr/share/doc/$PKG"
@@ -28,11 +30,19 @@ mkdir -p \
 install -m 0644 "$ROOT"/alienrgb/*.py "$STAGE/usr/lib/alienrgb/alienrgb/"
 install -m 0755 "$ROOT/bin/alienrgb" "$STAGE/usr/lib/alienrgb/bin/alienrgb"
 install -m 0644 "$ROOT"/data/*.json "$STAGE/usr/lib/alienrgb/data/"
+install -m 0644 "$ROOT/packaging/icons/128x128/$APP_ID.png" "$STAGE/usr/lib/alienrgb/data/$APP_ID.png"
 ln -s ../lib/alienrgb/bin/alienrgb "$STAGE/usr/bin/alienrgb"
 
-# Desktop integration, udev rules, systemd user service, docs
-install -m 0644 "$ROOT/packaging/alienrgb.desktop" "$STAGE/usr/share/applications/alienrgb.desktop"
-install -m 0644 "$ROOT/packaging/alienrgb.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/alienrgb.svg"
+# Desktop integration & multi-resolution icons
+install -m 0644 "$ROOT/packaging/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
+install -m 0644 "$ROOT/packaging/$APP_ID.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/$APP_ID.svg"
+install -m 0644 "$ROOT/packaging/icons/256x256/$APP_ID.png" "$STAGE/usr/share/pixmaps/$APP_ID.png"
+for sz in 48 64 128 256 512; do
+    mkdir -p "$STAGE/usr/share/icons/hicolor/${sz}x${sz}/apps"
+    install -m 0644 "$ROOT/packaging/icons/${sz}x${sz}/$APP_ID.png" "$STAGE/usr/share/icons/hicolor/${sz}x${sz}/apps/$APP_ID.png"
+done
+
+# udev rules, systemd user service, docs
 install -m 0644 "$ROOT/packaging/70-alienrgb.rules" "$STAGE/usr/lib/udev/rules.d/70-alienrgb.rules"
 install -m 0644 "$ROOT/packaging/alienrgb-monitor.service" "$STAGE/usr/lib/systemd/user/alienrgb-monitor.service"
 install -m 0644 "$ROOT/README.md" "$STAGE/usr/share/doc/$PKG/README.md"
@@ -81,7 +91,7 @@ if command -v update-desktop-database >/dev/null 2>&1; then
 fi
 
 if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-    gtk-update-icon-cache -q /usr/share/icons/hicolor || true
+    gtk-update-icon-cache -f -t -q /usr/share/icons/hicolor || true
 fi
 
 if command -v systemctl >/dev/null 2>&1; then
@@ -116,6 +126,9 @@ fi
 if command -v update-desktop-database >/dev/null 2>&1; then
     update-desktop-database -q /usr/share/applications || true
 fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t -q /usr/share/icons/hicolor || true
+fi
 
 exit 0
 EOF
@@ -125,5 +138,5 @@ mkdir -p "$DIST_DIR"
 find "$STAGE" -type d -exec chmod 0755 {} +
 dpkg-deb --root-owner-group --build "$STAGE" "$OUT_DEB"
 echo ""
-echo "Pacchetto creato: $OUT_DEB"
+echo "Package built: $OUT_DEB"
 ls -lh "$OUT_DEB"

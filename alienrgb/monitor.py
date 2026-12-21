@@ -14,9 +14,9 @@ def _apply_saved(reason: str) -> None:
     cfg = load_config()
     errs = apply_all(cfg, target="all")
     if errs:
-        print(f"[alienrgb-monitor] ({reason}) errori: {'; '.join(errs)}", file=sys.stderr, flush=True)
+        print(f"[alienrgb-monitor] ({reason}) errors: {'; '.join(errs)}", file=sys.stderr, flush=True)
     else:
-        print(f"[alienrgb-monitor] ({reason}) luci ripristinate.", flush=True)
+        print(f"[alienrgb-monitor] ({reason}) lighting restored.", flush=True)
 
 
 def run_monitor() -> int:
@@ -26,7 +26,7 @@ def run_monitor() -> int:
     try:
         from gi.repository import Gio, GLib
     except Exception as err:
-        print(f"[alienrgb-monitor] Gio/GLib non disponibile ({err}); solo ripristino iniziale.", file=sys.stderr)
+        print(f"[alienrgb-monitor] Gio/GLib unavailable ({err}); initial restore only.", file=sys.stderr)
         return 0
 
     loop = GLib.MainLoop()
@@ -63,7 +63,7 @@ def run_monitor() -> int:
             _on_prepare_for_sleep,
         )
     except Exception as err:
-        print(f"[alienrgb-monitor] Impossibile sottoscrivere PrepareForSleep: {err}", file=sys.stderr, flush=True)
+        print(f"[alienrgb-monitor] Unable to subscribe to PrepareForSleep: {err}", file=sys.stderr, flush=True)
         # Keep alive? No need if DBus unavailable; exit cleanly after startup restore
         return 0
 

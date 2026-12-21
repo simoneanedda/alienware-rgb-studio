@@ -11,7 +11,7 @@ from .hardware import ELCAction, MODE_COLOR, MODE_MORPH, MODE_PULSE, RGB
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 SPEED_ORDER = ("slow", "medium", "fast")
-SPEED_LABELS = {"slow": "Lenta", "medium": "Media", "fast": "Veloce"}
+SPEED_LABELS = {"slow": "Slow", "medium": "Medium", "fast": "Fast"}
 
 # ---------------------------------------------------------------------------
 # Chassis zones for Alienware 16 Area-51 AA16250 (Platform 0x1303 Upsell — 41 LEDs)
@@ -30,40 +30,40 @@ class ChassisZoneDef:
 CHASSIS_ZONES: tuple[ChassisZoneDef, ...] = (
     ChassisZoneDef(
         key="shelf",
-        title="Barra Posteriore (Thermal Shelf)",
-        subtitle="27 LED individuali lungo l'arco posteriore Aurora",
+        title="Rear Light Bar (Thermal Shelf)",
+        subtitle="27 individual LEDs along the rear Aurora arc",
         leds=tuple(range(0, 27)),
         multi_led=True,
     ),
     ChassisZoneDef(
         key="touchpad",
-        title="Touchpad RGB",
-        subtitle="10 LED individuali da sinistra a destra",
+        title="RGB Touchpad",
+        subtitle="10 individual LEDs from left to right",
         leds=tuple(range(31, 41)),
         multi_led=True,
     ),
     ChassisZoneDef(
         key="logo",
-        title="Logo Alienhead (Coperchio)",
-        subtitle="LED posteriore sul coperchio dello schermo",
+        title="Alienhead Lid Logo",
+        subtitle="Rear display lid Alienhead LED",
         leds=(28,),
     ),
     ChassisZoneDef(
         key="fan1",
-        title="Ventola Sinistra (Fan 1)",
-        subtitle="Illuminazione ventola sinistra visibile dal vetro",
+        title="Left Fan (Fan 1)",
+        subtitle="Left intake fan illumination visible through bottom glass",
         leds=(30,),
     ),
     ChassisZoneDef(
         key="fan2",
-        title="Ventola Destra (Fan 2)",
-        subtitle="Illuminazione ventola destra visibile dal vetro",
+        title="Right Fan (Fan 2)",
+        subtitle="Right intake fan illumination visible through bottom glass",
         leds=(29,),
     ),
     ChassisZoneDef(
         key="power",
-        title="Tasto Power (Alienhead)",
-        subtitle="LED di accensione (controllo libero o stato batteria)",
+        title="Power Button (Alienhead)",
+        subtitle="Power button LED (custom color or AC/Battery status)",
         leds=(27,),
         is_power=True,
     ),
@@ -73,11 +73,11 @@ CHASSIS_ZONE_MAP: dict[str, ChassisZoneDef] = {z.key: z for z in CHASSIS_ZONES}
 ALL_CHASSIS_LEDS: tuple[int, ...] = tuple(range(41))
 
 CHASSIS_LED_NAMES: dict[int, str] = {
-    **{i: f"Barra Posteriore #{i + 1}" for i in range(27)},
-    27: "Tasto Power",
-    28: "Logo Alienhead",
-    29: "Ventola Destra (Fan 2)",
-    30: "Ventola Sinistra (Fan 1)",
+    **{i: f"Rear Light Bar #{i + 1}" for i in range(27)},
+    27: "Power Button",
+    28: "Alienhead Lid Logo",
+    29: "Right Fan (Fan 2)",
+    30: "Left Fan (Fan 1)",
     **{31 + i: f"Touchpad #{i + 1}" for i in range(10)},
 }
 
@@ -91,37 +91,37 @@ CHASSIS_LED_POS: dict[int, float] = {
     **{31 + i: i / 9.0 for i in range(10)},
 }
 
-# Chassis modes (mode_id -> (italian_label, colors_needed, supports_speed, multi_led_only))
+# Chassis modes (mode_id -> (label, colors_needed, supports_speed, multi_led_only))
 CHASSIS_MODES: dict[str, tuple[str, int, bool, bool]] = {
-    "color":        ("Colore Statico", 1, False, False),
-    "gradient":     ("Gradiente 2 Colori", 2, False, True),
-    "aurora":       ("Aurora Boreale", 0, True, False),
-    "rainbow_wave": ("Onda Arcobaleno", 0, True, True),
-    "scanner":      ("Scanner (SuperCar)", 1, True, True),
-    "breathing":    ("Respiro (Breathing)", 1, True, False),
-    "spectrum":     ("Spettro (Spectrum)", 0, True, False),
-    "morph":        ("Sfumatura (Morph 2 Colori)", 2, True, False),
-    "pulse":        ("Impulso (Pulse)", 1, True, False),
-    "per_led":      ("Per-LED (Ogni singolo LED)", 1, False, True),
-    "off":          ("Spento", 0, False, False),
-    "firmware":     ("Automatico Firmware (AC/Batteria)", 0, False, False),
+    "color":        ("Static Color", 1, False, False),
+    "gradient":     ("2-Color Gradient", 2, False, True),
+    "aurora":       ("Northern Lights (Aurora)", 0, True, False),
+    "rainbow_wave": ("Rainbow Wave", 0, True, True),
+    "scanner":      ("Scanner (Knight Rider)", 1, True, True),
+    "breathing":    ("Breathing", 1, True, False),
+    "spectrum":     ("Spectrum", 0, True, False),
+    "morph":        ("Morph (2-Color Fade)", 2, True, False),
+    "pulse":        ("Pulse", 1, True, False),
+    "per_led":      ("Per-LED (Paint Individual LEDs)", 1, False, True),
+    "off":          ("Off", 0, False, False),
+    "firmware":     ("Firmware Auto (AC/Battery)", 0, False, False),
 }
 
-# Keyboard modes (mode_id -> (italian_label, colors_needed, supports_speed))
+# Keyboard modes (mode_id -> (label, colors_needed, supports_speed))
 KEYBOARD_MODES: dict[str, tuple[str, int, bool]] = {
-    "static":       ("Colore Statico", 1, False),
-    "gradient":     ("Gradiente 2 Colori", 2, False),
-    "aurora":       ("Aurora Boreale (Gradiente)", 0, False),
-    "per_key":      ("Per-Tasto (Dipingi ogni tasto)", 1, False),
-    "breathing":    ("Respiro (Breathing)", 1, True),
-    "spectrum":     ("Spettro (Spectrum)", 0, True),
-    "rainbow_wave": ("Onda Arcobaleno", 0, True),
-    "color_wave":   ("Onda Monocolore", 1, True),
-    "morph":        ("Sfumatura 2 Colori (Morph)", 2, True),
-    "pulse":        ("Impulso (Pulse)", 1, True),
-    "mix_pulse":    ("Impulso 2 Colori", 2, True),
-    "scanner":      ("Scanner (SuperCar)", 1, True),
-    "off":          ("Spenta", 0, False),
+    "static":       ("Static Color", 1, False),
+    "gradient":     ("2-Color Gradient", 2, False),
+    "aurora":       ("Northern Lights (Aurora)", 0, False),
+    "per_key":      ("Per-Key (Paint Individual Keys)", 1, False),
+    "breathing":    ("Breathing", 1, True),
+    "spectrum":     ("Spectrum", 0, True),
+    "rainbow_wave": ("Rainbow Wave", 0, True),
+    "color_wave":   ("Single-Color Wave", 1, True),
+    "morph":        ("Morph (2-Color Fade)", 2, True),
+    "pulse":        ("Pulse", 1, True),
+    "mix_pulse":    ("2-Color Pulse", 2, True),
+    "scanner":      ("Scanner (Knight Rider)", 1, True),
+    "off":          ("Off", 0, False),
 }
 
 # ---------------------------------------------------------------------------
@@ -192,7 +192,7 @@ _ANSI_SPEC: list[list[tuple[str, str, float, tuple[int, ...]]]] = [
     ],
     [
         ("Ctrl", "lctrl", 1.25, (100,)), ("Fn", "fn", 1.0, (101,)), ("Win", "lmeta", 1.0, (103,)),
-        ("Alt", "lalt", 1.25, (104,)), ("Spazio", "space", 5.5, (105, 107, 108, 110)),
+        ("Alt", "lalt", 1.25, (104,)), ("Space", "space", 5.5, (105, 107, 108, 110)),
         ("Alt", "ralt", 1.0, (111,)), ("Ctrl", "rctrl", 1.0, (112,)), ("Win", "rmeta", 1.0, (109,)),
         ("←", "left", 1.0, (133,)), ("↓", "down", 1.0, (134,)), ("→", "right", 1.0, (135,)),
     ],
@@ -214,7 +214,7 @@ _ISO_SPEC: list[list[tuple[str, str, float, tuple[int, ...]]]] = [
         ("E", "e", 1.0, (44,)), ("R", "r", 1.0, (45,)), ("T", "t", 1.0, (46,)),
         ("Y", "y", 1.0, (47,)), ("U", "u", 1.0, (48,)), ("I", "i", 1.0, (49,)),
         ("O", "o", 1.0, (50,)), ("P", "p", 1.0, (51,)), ("è", "lbracket", 1.0, (52,)),
-        ("+", "rbracket", 1.0, (53,)), ("Invio", "enter_top", 1.5, (74, 55, 54)),
+        ("+", "rbracket", 1.0, (53,)), ("Enter", "enter_top", 1.5, (74, 55, 54)),
         ("Mute", "mute", 1.0, (16,)),
     ],
     [
@@ -258,10 +258,10 @@ KEY_GROUPS: dict[str, tuple[int, ...]] = {
     "WASD": (43, 62, 63, 64),
     "QWER": (42, 43, 44, 45),
     "F1–F12": tuple(range(1, 13)),
-    "Numeri": tuple(range(21, 31)),
-    "Frecce": (114, 133, 134, 135),
+    "Numbers": tuple(range(21, 31)),
+    "Arrows": (114, 133, 134, 135),
     "Media": (16, 17, 18, 19),
-    "Modificatori": (0, 40, 59, 61, 81, 94, 100, 101, 103, 104, 109, 111, 112),
+    "Modifiers": (0, 40, 59, 61, 81, 94, 100, 101, 103, 104, 109, 111, 112),
 }
 
 
@@ -460,8 +460,8 @@ def build_chassis_part_groups(
 FULL_THEMES: list[dict] = [
     {
         "id": "aurora",
-        "name": "Aurora Boreale",
-        "desc": "Firma Alienware Area-51: verde smeraldo, ciano e viola",
+        "name": "Northern Lights",
+        "desc": "Signature Area-51 Aurora: emerald green, arctic cyan & violet",
         "swatch": ("#00ff88", "#7b2fff"),
         "keyboard": {"mode": "aurora", "color": "#00ff88", "color2": "#7b2fff", "speed": "medium"},
         "chassis_mode": "aurora",
@@ -470,7 +470,7 @@ FULL_THEMES: list[dict] = [
     {
         "id": "alien_cyan",
         "name": "Alien Cyan",
-        "desc": "Classico azzurro Alienware su tutti i 134 LED",
+        "desc": "Classic Alienware electric cyan across all 134 LEDs",
         "swatch": ("#00e5ff", "#0066ff"),
         "keyboard": {"mode": "gradient", "color": "#00e5ff", "color2": "#0066ff", "speed": "medium"},
         "chassis_mode": "gradient",
@@ -479,7 +479,7 @@ FULL_THEMES: list[dict] = [
     {
         "id": "cyberpunk",
         "name": "Cyberpunk Neon",
-        "desc": "Ciano elettrico e magenta acceso",
+        "desc": "Electric cyan fading into vibrant neon magenta",
         "swatch": ("#00f0ff", "#ff1ea6"),
         "keyboard": {"mode": "gradient", "color": "#00f0ff", "color2": "#ff1ea6", "speed": "medium"},
         "chassis_mode": "gradient",
@@ -487,8 +487,8 @@ FULL_THEMES: list[dict] = [
     },
     {
         "id": "rainbow",
-        "name": "Arcobaleno Completo",
-        "desc": "Onda arcobaleno hardware sincronizzata su tutto il PC",
+        "name": "Full Rainbow",
+        "desc": "Hardware rainbow wave synchronized across keyboard & chassis",
         "swatch": ("#ff2a55", "#00e5ff"),
         "keyboard": {"mode": "rainbow_wave", "color": "#00e5ff", "color2": "#ff2a55", "speed": "medium"},
         "chassis_mode": "rainbow_wave",
@@ -496,8 +496,8 @@ FULL_THEMES: list[dict] = [
     },
     {
         "id": "lava",
-        "name": "Lava Cremisi",
-        "desc": "Rosso fuoco e ambra con respiro fluido",
+        "name": "Crimson Lava",
+        "desc": "Molten crimson red and amber with smooth breathing flow",
         "swatch": ("#ff1e00", "#ff9900"),
         "keyboard": {"mode": "gradient", "color": "#ff1e00", "color2": "#ff9900", "speed": "medium"},
         "chassis_mode": "morph",
@@ -506,7 +506,7 @@ FULL_THEMES: list[dict] = [
     {
         "id": "matrix",
         "name": "Matrix",
-        "desc": "Verde fosforescente puro",
+        "desc": "Pure phosphor terminal green",
         "swatch": ("#00ff41", "#006622"),
         "keyboard": {"mode": "static", "color": "#00ff41", "color2": "#006622", "speed": "medium"},
         "chassis_mode": "color",
@@ -514,8 +514,8 @@ FULL_THEMES: list[dict] = [
     },
     {
         "id": "studio_white",
-        "name": "Bianco Studio",
-        "desc": "Luce bianca neutra e pulita per lavorare",
+        "name": "Studio White",
+        "desc": "Clean neutral white backlight for focused work",
         "swatch": ("#ffffff", "#bcd4e6"),
         "keyboard": {"mode": "static", "color": "#ffffff", "color2": "#bcd4e6", "speed": "medium"},
         "chassis_mode": "color",
@@ -523,8 +523,8 @@ FULL_THEMES: list[dict] = [
     },
     {
         "id": "stealth_red",
-        "name": "Notte Rosso",
-        "desc": "Rosso tenue anti-affaticamento notturno",
+        "name": "Stealth Red",
+        "desc": "Low-glare deep red for late-night sessions",
         "swatch": ("#cc0022", "#550011"),
         "keyboard": {"mode": "static", "color": "#cc0022", "color2": "#550011", "speed": "slow"},
         "chassis_mode": "color",

@@ -5,6 +5,7 @@ from __future__ import annotations
 import colorsys
 import copy
 import math
+import os
 import sys
 import threading
 import time
@@ -28,6 +29,7 @@ from .aa16250 import (
     CHASSIS_MODES,
     CHASSIS_ZONE_MAP,
     CHASSIS_ZONES,
+    DATA_DIR,
     FULL_THEMES,
     KB_TOTAL_UNITS,
     KEY_GROUPS,
@@ -381,14 +383,14 @@ class HardwareWorker:
                     if errs:
                         GLib.idle_add(self._on_status, "error", " • ".join(errs))
                     else:
-                        GLib.idle_add(self._on_status, "ok", f"{label} completato")
+                        GLib.idle_add(self._on_status, "ok", f"{label} done")
                     continue
 
                 if job is None:
                     break
 
                 cfg, target = job
-                GLib.idle_add(self._on_status, "busy", "Applico ai LED...")
+                GLib.idle_add(self._on_status, "busy", "Applying to LEDs...")
                 try:
                     errs = apply_all(cfg, target=target)
                 except Exception as err:
@@ -396,7 +398,7 @@ class HardwareWorker:
                 if errs:
                     GLib.idle_add(self._on_status, "error", " • ".join(errs))
                 else:
-                    GLib.idle_add(self._on_status, "ok", "Sincronizzato")
+                    GLib.idle_add(self._on_status, "ok", "Synced")
 
 
 # ---------------------------------------------------------------------------
@@ -538,7 +540,7 @@ class KeyboardCanvas(CairoCanvas):
             self._hover_key = new_id
             if cap:
                 led_str = ", ".join(str(i) for i in cap.leds)
-                self.set_tooltip_text(f"Tasto {cap.label} (LED: {led_str}) — Clic SX: colora • Clic DX: spegni")
+                self.set_tooltip_text(f"Key {cap.label} (LED: {led_str}) — Left-click: paint • Right-click: turn off")
             else:
                 self.set_tooltip_text(None)
             self.queue_draw()
@@ -862,7 +864,7 @@ class ChassisCanvas(CairoCanvas):
         cr.set_font_size(10.5)
         cr.set_source_rgb(0.62, 0.70, 0.80)
         cr.move_to(shelf_x, shelf_y + shelf_h + 15)
-        cr.show_text("BARRA POSTERIORE AURORA — 27 LED (ID 0–26)")
+        cr.show_text("REAR AURORA LIGHT BAR — 27 LEDs (ID 0–26)")
 
         # --- Middle row: Fan 1 (Left, ID 30), Alienhead Lid Logo (Center, ID 28), Fan 2 (Right, ID 29), Power (Top-Right, ID 27) ---
         mid_y = shelf_y + shelf_h + 30.0
@@ -871,8 +873,8 @@ class ChassisCanvas(CairoCanvas):
 
         # Fan 1 (ID 30) & Fan 2 (ID 29)
         for zkey, lid, frac_x, label in (
-            ("fan1", 30, 0.18, "FAN 1 (SX)"),
-            ("fan2", 29, 0.78, "FAN 2 (DX)"),
+            ("fan1", 30, 0.18, "FAN 1 (LEFT)"),
+            ("fan2", 29, 0.78, "FAN 2 (RIGHT)"),
         ):
             fx = ox + deck_w * frac_x
             rad = min(33.0, mid_h * 0.42)
@@ -938,7 +940,7 @@ class ChassisCanvas(CairoCanvas):
         r, g, b = self._led_rgb("logo", 28, 0, 1, br, now)
         _draw_alien_head(cr, lx, cy, lrad * 1.45, r, g, b)
         cr.set_font_size(10.0)
-        lbl = "LOGO COPERCHIO (ID 28)"
+        lbl = "LID LOGO (ID 28)"
         ext = cr.text_extents(lbl)
         cr.set_source_rgb(0.68, 0.75, 0.85)
         cr.move_to(lx - ext.width / 2.0, cy + lrad + 18)
@@ -1001,7 +1003,7 @@ class ChassisCanvas(CairoCanvas):
                 cr.stroke()
 
         cr.set_font_size(10.0)
-        tlbl = "TOUCHPAD RGB — 10 LED (ID 31–40)"
+        tlbl = "RGB TOUCHPAD — 10 LEDs (ID 31–40)"
         ext = cr.text_extents(tlbl)
         cr.set_source_rgba(0.92, 0.96, 1.0, 0.85)
         cr.move_to(tp_x + (tp_w - ext.width) / 2.0, tp_y + tp_h / 2.0 + 4)
@@ -1060,7 +1062,7 @@ class MainWindow(Adw.ApplicationWindow):
         toolbar.add_top_bar(header)
 
         # Left status pill
-        self.status_label = Gtk.Label(label="Pronto")
+        self.status_label = Gtk.Label(label="Ready")
         self.status_label.add_css_class("status-pill")
         header.pack_start(self.status_label)
 
@@ -1072,22 +1074,22 @@ class MainWindow(Adw.ApplicationWindow):
         header.set_title_widget(switcher)
 
         # Right master power toggle
-        self.master_btn = Gtk.ToggleButton(label="Luci Accese")
+        self.master_btn = Gtk.ToggleButton(label="Lights On")
         self.master_btn.connect("toggled", self._on_master_toggle)
         header.pack_end(self.master_btn)
 
         # Build the 4 pages
         self.stack.add_titled_with_icon(
-            self._build_overview_page(), "overview", "Panoramica", "weather-clear-night-symbolic"
+            self._build_overview_page(), "overview", "Overview", "weather-clear-night-symbolic"
         )
         self.stack.add_titled_with_icon(
-            self._build_keyboard_page(), "keyboard", "Tastiera (93 LED)", "input-keyboard-symbolic"
+            self._build_keyboard_page(), "keyboard", "Keyboard (93 LEDs)", "input-keyboard-symbolic"
         )
         self.stack.add_titled_with_icon(
-            self._build_chassis_page(), "chassis", "Chassis (41 LED)", "computer-symbolic"
+            self._build_chassis_page(), "chassis", "Chassis (41 LEDs)", "computer-symbolic"
         )
         self.stack.add_titled_with_icon(
-            self._build_scenes_page(), "scenes", "Scene & Profili", "starred-symbolic"
+            self._build_scenes_page(), "scenes", "Scenes & Profiles", "starred-symbolic"
         )
 
         toolbar.set_content(self.stack)
@@ -1173,14 +1175,14 @@ class MainWindow(Adw.ApplicationWindow):
         self._syncing = True
         on = bool(self.cfg["enabled"])
         self.master_btn.set_active(on)
-        self.master_btn.set_label("Luci Accese" if on else "Luci Spente")
+        self.master_btn.set_label("Lights On" if on else "Lights Off")
         self.master_btn.remove_css_class("power-on-btn")
         self.master_btn.remove_css_class("power-off-btn")
         self.master_btn.add_css_class("power-on-btn" if on else "power-off-btn")
         self._syncing = False
 
     # =======================================================================
-    # PAGE 1: PANORAMICA
+    # PAGE 1: OVERVIEW
     # =======================================================================
 
     def _build_overview_page(self) -> Gtk.ScrolledWindow:
@@ -1205,12 +1207,24 @@ class MainWindow(Adw.ApplicationWindow):
 
         top_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         hero.append(top_row)
+
+        icon_path = os.path.join(DATA_DIR, f"{APP_ID}.png")
+        if not os.path.isfile(icon_path):
+            icon_path = os.path.join(os.path.dirname(DATA_DIR), "packaging", "icons", "128x128", f"{APP_ID}.png")
+        if os.path.isfile(icon_path):
+            hero_icon = Gtk.Image.new_from_file(icon_path)
+        else:
+            hero_icon = Gtk.Image.new_from_icon_name(APP_ID)
+        hero_icon.set_pixel_size(44)
+        hero_icon.set_valign(Gtk.Align.CENTER)
+        top_row.append(hero_icon)
+
         title_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
         title_box.set_hexpand(True)
         lbl_t = Gtk.Label(label="Alienware 16 Area-51 (AA16250)", xalign=0)
         lbl_t.add_css_class("title-large")
         lbl_s = Gtk.Label(
-            label="Controllo completo su 134 LED RGB: 93 tasti per-key (Darfon) + 41 zone chassis (AW-ELC)",
+            label="Full control over 134 RGB LEDs: 93 per-key LEDs (Darfon) + 41 chassis zones (AW-ELC)",
             xalign=0,
         )
         lbl_s.add_css_class("muted")
@@ -1218,14 +1232,14 @@ class MainWindow(Adw.ApplicationWindow):
         title_box.append(lbl_s)
         top_row.append(title_box)
 
-        reapply_btn = Gtk.Button(label="Riapplica ora")
-        reapply_btn.connect("clicked", lambda _b: (self.schedule_apply("all", immediate=True), self._toast("Configurazione riapplicata ai LED")))
+        reapply_btn = Gtk.Button(label="Re-apply Now")
+        reapply_btn.connect("clicked", lambda _b: (self.schedule_apply("all", immediate=True), self._toast("Configuration re-applied to LEDs")))
         top_row.append(reapply_btn)
 
         # Brightness controls
         br_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         hero.append(br_row)
-        br_lbl = Gtk.Label(label="Luminosità Globale", xalign=0)
+        br_lbl = Gtk.Label(label="Global Brightness", xalign=0)
         br_lbl.set_size_request(160, -1)
         self.ov_br_scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 5)
         self.ov_br_scale.set_hexpand(True)
@@ -1237,7 +1251,7 @@ class MainWindow(Adw.ApplicationWindow):
         br_row.append(self.ov_br_scale)
         br_row.append(self.ov_br_val)
 
-        self.link_br_check = Gtk.CheckButton(label="Sincronizza luminosità Tastiera e Chassis")
+        self.link_br_check = Gtk.CheckButton(label="Sync Keyboard and Chassis brightness")
         self.link_br_check.connect("toggled", self._on_link_br_toggled)
         hero.append(self.link_br_check)
 
@@ -1245,7 +1259,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.sep_br_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         hero.append(self.sep_br_box)
 
-        for attr, title in (("kb_br", "Luminosità Tastiera"), ("ch_br", "Luminosità Chassis")):
+        for attr, title in (("kb_br", "Keyboard Brightness"), ("ch_br", "Chassis Brightness")):
             r = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
             l = Gtk.Label(label=title, xalign=0)
             l.set_size_request(160, -1)
@@ -1267,7 +1281,7 @@ class MainWindow(Adw.ApplicationWindow):
         qcard.add_css_class("card-panel")
         root.append(qcard)
 
-        qlbl = Gtk.Label(label="COLORE UNICO SU TUTTO IL PC (134 LED)", xalign=0)
+        qlbl = Gtk.Label(label="SINGLE COLOR ACROSS ENTIRE PC (134 LEDs)", xalign=0)
         qlbl.add_css_class("section-title")
         qcard.append(qlbl)
 
@@ -1286,7 +1300,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.ov_hex_entry.connect("activate", self._on_ov_hex_apply)
         qrow.append(self.ov_hex_entry)
 
-        apply_all_btn = Gtk.Button(label="Applica a tutti i 134 LED")
+        apply_all_btn = Gtk.Button(label="Apply to All 134 LEDs")
         apply_all_btn.add_css_class("suggested-action")
         apply_all_btn.connect("clicked", self._on_ov_hex_apply)
         qrow.append(apply_all_btn)
@@ -1298,7 +1312,7 @@ class MainWindow(Adw.ApplicationWindow):
         tcard.add_css_class("card-panel")
         root.append(tcard)
 
-        tlbl = Gtk.Label(label="TEMI RAPIDI COMPLETI (TASTIERA + CHASSIS)", xalign=0)
+        tlbl = Gtk.Label(label="CURATED FULL-PC THEMES (KEYBOARD + CHASSIS)", xalign=0)
         tlbl.add_css_class("section-title")
         tcard.append(tlbl)
 
@@ -1337,11 +1351,11 @@ class MainWindow(Adw.ApplicationWindow):
         hcard.add_css_class("card-panel")
         root.append(hcard)
 
-        hlbl = Gtk.Label(label="STATO HARDWARE & SENSORI", xalign=0)
+        hlbl = Gtk.Label(label="HARDWARE STATUS & LIVE SENSORS", xalign=0)
         hlbl.add_css_class("section-title")
         hcard.append(hlbl)
 
-        self.hw_info_label = Gtk.Label(label="Rilevamento controller...", xalign=0)
+        self.hw_info_label = Gtk.Label(label="Detecting controllers...", xalign=0)
         self.hw_info_label.set_selectable(True)
         self.hw_info_label.set_wrap(True)
         hcard.append(self.hw_info_label)
@@ -1360,20 +1374,20 @@ class MainWindow(Adw.ApplicationWindow):
             if info["chassis"]:
                 c = info["chassis"]
                 lines.append(
-                    f"✓ Chassis AW-ELC ({c['vid']}:{c['pid']} su {c['path']}) — Firmware {c['firmware']} • Platform {c['platform']} • {c['zones']} LED"
+                    f"✓ Chassis AW-ELC ({c['vid']}:{c['pid']} on {c['path']}) — Firmware {c['firmware']} • Platform {c['platform']} • {c['zones']} LEDs"
                 )
             if info["keyboard"]:
                 k = info["keyboard"]
-                lines.append(f"✓ Tastiera Darfon Per-Key ({k['vid']}:{k['pid']} su {k['path']}) — 93 LED • Modo {k['mode']}")
+                lines.append(f"✓ Darfon Per-Key Keyboard ({k['vid']}:{k['pid']} on {k['path']}) — 93 LEDs • Mode {k['mode']}")
             bios = get_bios_info()
             tp_fw = self.tp_fw_info
             if tp_fw.get("supported") is True:
-                tp_lbl = TP_MODES[tp_fw["mode"]][0] if tp_fw.get("mode") in TP_MODES else "Supportato"
-                lines.append(f"✓ BIOS {bios['version']} — Luce Touchpad: {tp_lbl} ({tp_fw['backend']})")
+                tp_lbl = TP_MODES[tp_fw["mode"]][0] if tp_fw.get("mode") in TP_MODES else "Supported"
+                lines.append(f"✓ BIOS {bios['version']} — Touchpad Backlight: {tp_lbl} ({tp_fw['backend']})")
             elif tp_fw.get("supported") is False:
-                lines.append(f"ℹ BIOS {bios['version']} — Touchpad Sempre Accesa non presente nel firmware (introdotto da Dell dal BIOS 2.2.0+)")
+                lines.append(f"ℹ BIOS {bios['version']} — Always-On Touchpad Backlight not exposed by firmware (added by Dell in BIOS 2.2.0+)")
             else:
-                lines.append(f"ℹ BIOS {bios['version']} — Controllo Touchpad Sempre Accesa verificabile nella scheda Chassis → Touchpad")
+                lines.append(f"ℹ BIOS {bios['version']} — Check Touchpad Backlight support under Chassis → RGB Touchpad")
             for e in info["errors"]:
                 lines.append(f"✗ {e}")
             GLib.idle_add(self.hw_info_label.set_text, "\n".join(lines))
@@ -1388,7 +1402,7 @@ class MainWindow(Adw.ApplicationWindow):
             parts.append(f"{lbl}: {val:.0f} °C")
         for f in info["fans"]:
             parts.append(f"{f['label']}: {f['rpm']} RPM")
-        self.telem_label.set_text("  •  ".join(parts) if parts else "Sensori thermal non disponibili")
+        self.telem_label.set_text("  •  ".join(parts) if parts else "Thermal sensors unavailable")
 
     def _on_global_brightness(self, scale: Gtk.Scale) -> None:
         if self._syncing:
@@ -1447,7 +1461,7 @@ class MainWindow(Adw.ApplicationWindow):
             raw = "#" + raw
         rgba = Gdk.RGBA()
         if not rgba.parse(raw):
-            self._toast("Formato colore non valido (usa #RRGGBB, es. #00E5FF)")
+            self._toast("Invalid hex color format (use #RRGGBB, e.g. #00E5FF)")
             return
         hx = _hex_from_rgba(rgba)
         self._apply_quick_solid(hx)
@@ -1458,16 +1472,16 @@ class MainWindow(Adw.ApplicationWindow):
         self.chassis_brush_color = hx
         self._sync_all_ui()
         self.schedule_apply("all", immediate=True)
-        self._toast(f"Tutti i 134 LED impostati su {hx.upper()}")
+        self._toast(f"All 134 LEDs set to {hx.upper()}")
 
     def _on_theme_clicked(self, _btn, theme_id: str, theme_name: str) -> None:
         apply_theme_to_config(self.cfg, theme_id)
         self._sync_all_ui()
         self.schedule_apply("all", immediate=True)
-        self._toast(f"Tema «{theme_name}» applicato")
+        self._toast(f"Theme “{theme_name}” applied")
 
     # =======================================================================
-    # PAGE 2: TASTIERA (93 LED PER-KEY)
+    # PAGE 2: KEYBOARD (93 PER-KEY LEDs)
     # =======================================================================
 
     def _build_keyboard_page(self) -> Gtk.ScrolledWindow:
@@ -1489,7 +1503,7 @@ class MainWindow(Adw.ApplicationWindow):
         bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         root.append(bar)
         hint = Gtk.Label(
-            label="Clicca o trascina sui tasti per colorarli uno ad uno (clic destro per spegnere un tasto)",
+            label="Click or drag across keys to paint them individually (right-click to turn a key off)",
             xalign=0,
         )
         hint.add_css_class("muted")
@@ -1497,7 +1511,7 @@ class MainWindow(Adw.ApplicationWindow):
         bar.append(hint)
 
         self.kb_ansi_btn = Gtk.ToggleButton(label="US ANSI")
-        self.kb_iso_btn = Gtk.ToggleButton(label="IT / EU ISO")
+        self.kb_iso_btn = Gtk.ToggleButton(label="EU / ISO")
         self.kb_iso_btn.set_group(self.kb_ansi_btn)
         self.kb_ansi_btn.connect("toggled", self._on_kb_layout_toggled, "ansi")
         self.kb_iso_btn.connect("toggled", self._on_kb_layout_toggled, "iso")
@@ -1522,7 +1536,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         m_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         m_box.set_hexpand(True)
-        ml = Gtk.Label(label="MODALITÀ TASTIERA", xalign=0)
+        ml = Gtk.Label(label="KEYBOARD MODE", xalign=0)
         ml.add_css_class("section-title")
         self._kb_mode_keys = list(KEYBOARD_MODES.keys())
         self.kb_mode_dd = Gtk.DropDown(model=Gtk.StringList.new([KEYBOARD_MODES[k][0] for k in self._kb_mode_keys]))
@@ -1532,7 +1546,7 @@ class MainWindow(Adw.ApplicationWindow):
         row1.append(m_box)
 
         s_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        sl = Gtk.Label(label="VELOCITÀ EFFETTO", xalign=0)
+        sl = Gtk.Label(label="EFFECT SPEED", xalign=0)
         sl.add_css_class("section-title")
         self.kb_speed_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         self.kb_speed_box.add_css_class("linked")
@@ -1556,7 +1570,7 @@ class MainWindow(Adw.ApplicationWindow):
         card.append(row2)
 
         c1_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        self.kb_c1_lbl = Gtk.Label(label="COLORE PRIMARIO / PENNELLO", xalign=0)
+        self.kb_c1_lbl = Gtk.Label(label="PRIMARY / BRUSH COLOR", xalign=0)
         self.kb_c1_lbl.add_css_class("section-title")
         c1_inner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.kb_c1_btn = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog())
@@ -1572,7 +1586,7 @@ class MainWindow(Adw.ApplicationWindow):
         row2.append(c1_box)
 
         self.kb_c2_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        c2_lbl = Gtk.Label(label="COLORE SECONDARIO", xalign=0)
+        c2_lbl = Gtk.Label(label="SECONDARY COLOR", xalign=0)
         c2_lbl.add_css_class("section-title")
         c2_inner = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.kb_c2_btn = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog())
@@ -1593,7 +1607,7 @@ class MainWindow(Adw.ApplicationWindow):
         # Per-key quick tools
         self.kb_perkey_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         card.append(self.kb_perkey_box)
-        pk_lbl = Gtk.Label(label="STRUMENTI RAPIDI PER-TASTO (APPLICA IL PENNELLO AI GRUPPI)", xalign=0)
+        pk_lbl = Gtk.Label(label="PER-KEY QUICK TOOLS (APPLY BRUSH COLOR TO KEY GROUPS)", xalign=0)
         pk_lbl.add_css_class("section-title")
         self.kb_perkey_box.append(pk_lbl)
 
@@ -1609,19 +1623,19 @@ class MainWindow(Adw.ApplicationWindow):
             b.connect("clicked", self._on_kb_paint_group, lids)
             gflow.append(b)
 
-        fill_btn = Gtk.Button(label="Riempi Tutta")
+        fill_btn = Gtk.Button(label="Fill All")
         fill_btn.connect("clicked", self._on_kb_fill_all, False)
         gflow.append(fill_btn)
 
-        clear_btn = Gtk.Button(label="Spegni Tutta")
+        clear_btn = Gtk.Button(label="Clear All")
         clear_btn.connect("clicked", self._on_kb_fill_all, True)
         gflow.append(clear_btn)
 
-        grad_seed = Gtk.Button(label="Base Gradiente")
+        grad_seed = Gtk.Button(label="Seed Gradient")
         grad_seed.connect("clicked", self._on_kb_seed_mode, "gradient")
         gflow.append(grad_seed)
 
-        aur_seed = Gtk.Button(label="Base Aurora")
+        aur_seed = Gtk.Button(label="Seed Aurora")
         aur_seed.connect("clicked", self._on_kb_seed_mode, "aurora")
         gflow.append(aur_seed)
 
@@ -1641,7 +1655,7 @@ class MainWindow(Adw.ApplicationWindow):
             tb.set_active(spd == kb.get("speed", "medium"))
 
         c1_show = self.kb_brush_color if mode == "per_key" else kb["color"]
-        self.kb_c1_lbl.set_text("COLORE PENNELLO (PER-TASTO)" if mode == "per_key" else "COLORE PRIMARIO")
+        self.kb_c1_lbl.set_text("BRUSH COLOR (PER-KEY)" if mode == "per_key" else "PRIMARY COLOR")
         self.kb_c1_btn.set_rgba(_rgba_from_hex(c1_show))
         self.kb_c1_hex.set_text(c1_show.upper())
 
@@ -1766,7 +1780,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.schedule_apply("keyboard", immediate=True)
 
     # =======================================================================
-    # PAGE 3: CHASSIS (41 LED — 6 ZONE + CONTROLLO PER SINGOLO LED)
+    # PAGE 3: CHASSIS (41 LEDs — 6 ZONES + PER-LED CONTROL)
     # =======================================================================
 
     def _build_chassis_page(self) -> Gtk.ScrolledWindow:
@@ -1785,7 +1799,7 @@ class MainWindow(Adw.ApplicationWindow):
         clamp.set_child(root)
 
         hint = Gtk.Label(
-            label="Clicca una zona del laptop per personalizzarla. In modalità «Per-LED» puoi colorare ogni singolo LED della Barra Posteriore (27) o del Touchpad (10)!",
+            label="Click any laptop zone to customize it. In “Per-LED” mode you can paint every individual LED on the Rear Light Bar (27) or RGB Touchpad (10).",
             xalign=0,
         )
         hint.add_css_class("muted")
@@ -1806,7 +1820,7 @@ class MainWindow(Adw.ApplicationWindow):
         zlist_card.set_size_request(310, -1)
         split.append(zlist_card)
 
-        zlbl = Gtk.Label(label="ZONE CHASSIS (41 LED TOTALI)", xalign=0)
+        zlbl = Gtk.Label(label="CHASSIS ZONES (41 LEDs TOTAL)", xalign=0)
         zlbl.add_css_class("section-title")
         zlist_card.append(zlbl)
 
@@ -1841,7 +1855,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.zone_dots[z.key] = dot
             self.zone_sublabels[z.key] = s
 
-        sync_all_z = Gtk.Button(label="Copia questa zona su tutto lo chassis")
+        sync_all_z = Gtk.Button(label="Copy Style to All Chassis Zones")
         sync_all_z.set_margin_top(6)
         sync_all_z.connect("clicked", self._on_copy_zone_to_all_chassis)
         zlist_card.append(sync_all_z)
@@ -1875,7 +1889,7 @@ class MainWindow(Adw.ApplicationWindow):
 
         mb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
         mb.set_hexpand(True)
-        ml = Gtk.Label(label="MODALITÀ ZONA", xalign=0)
+        ml = Gtk.Label(label="ZONE MODE", xalign=0)
         ml.add_css_class("section-title")
         self._ch_mode_keys: list[str] = []
         self.ch_mode_dd = Gtk.DropDown()
@@ -1885,7 +1899,7 @@ class MainWindow(Adw.ApplicationWindow):
         r1.append(mb)
 
         sb = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        sl = Gtk.Label(label="VELOCITÀ", xalign=0)
+        sl = Gtk.Label(label="SPEED", xalign=0)
         sl.add_css_class("section-title")
         self.ch_speed_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
         self.ch_speed_box.add_css_class("linked")
@@ -1909,7 +1923,7 @@ class MainWindow(Adw.ApplicationWindow):
         insp.append(r2)
 
         c1b = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        self.ch_c1_lbl = Gtk.Label(label="COLORE PRIMARIO", xalign=0)
+        self.ch_c1_lbl = Gtk.Label(label="PRIMARY COLOR", xalign=0)
         self.ch_c1_lbl.add_css_class("section-title")
         c1i = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.ch_c1_btn = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog())
@@ -1925,7 +1939,7 @@ class MainWindow(Adw.ApplicationWindow):
         r2.append(c1b)
 
         self.ch_c2_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        c2l = Gtk.Label(label="COLORE SECONDARIO", xalign=0)
+        c2l = Gtk.Label(label="SECONDARY COLOR", xalign=0)
         c2l.add_css_class("section-title")
         c2i = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.ch_c2_btn = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog())
@@ -1945,17 +1959,17 @@ class MainWindow(Adw.ApplicationWindow):
         # Per-LED tools (only for Thermal Shelf / Touchpad in per_led mode)
         self.ch_perled_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         insp.append(self.ch_perled_box)
-        pl_lbl = Gtk.Label(label="PENNELLO PER SINGOLO LED (CLICCA O TRASCINA SULLO SCHEMA SOPRA)", xalign=0)
+        pl_lbl = Gtk.Label(label="PER-LED BRUSH TOOLS (CLICK OR DRAG ON THE SCHEMATIC ABOVE)", xalign=0)
         pl_lbl.add_css_class("section-title")
         self.ch_perled_box.append(pl_lbl)
 
         pl_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.ch_perled_box.append(pl_row)
         for text, action in (
-            ("Riempi Zona", "fill"),
-            ("Gradiente SX→DX", "gradient"),
-            ("Aurora Statico", "aurora"),
-            ("Spegni Zona", "clear"),
+            ("Fill Zone", "fill"),
+            ("Left→Right Gradient", "gradient"),
+            ("Static Aurora", "aurora"),
+            ("Clear Zone", "clear"),
         ):
             b = Gtk.Button(label=text)
             b.connect("clicked", self._on_ch_perled_tool, action)
@@ -1964,19 +1978,19 @@ class MainWindow(Adw.ApplicationWindow):
         # Dedicated Power Button persistent slot controls (only when zone == 'power')
         self.ch_power_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         insp.append(self.ch_power_box)
-        pw_lbl = Gtk.Label(label="CONTROLLO AVANZATO TASTO POWER (LED 27 — STATI AC / BATTERIA)", xalign=0)
+        pw_lbl = Gtk.Label(label="ADVANCED POWER BUTTON CONTROL (LED 27 — AC / BATTERY SLOTS)", xalign=0)
         pw_lbl.add_css_class("section-title")
         pw_desc = Gtk.Label(
-            label="Il tasto di accensione può seguire gli stati AC/Batteria del controller. Se vuoi forzarne il colore in modo permanente, salvalo negli slot AC/Batteria oppure ripristina i colori di fabbrica Dell.",
+            label="The Power button can follow hardware AC/Battery states. To persist your color across power states, save it to the hardware slots or restore Dell's factory defaults.",
             xalign=0,
         )
         pw_desc.add_css_class("muted")
         pw_desc.set_wrap(True)
         pw_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        pw_save_btn = Gtk.Button(label="Salva colore negli stati AC/Batteria")
+        pw_save_btn = Gtk.Button(label="Save Color to AC/Battery Slots")
         pw_save_btn.add_css_class("suggested-action")
         pw_save_btn.connect("clicked", self._on_power_save_slots)
-        pw_reset_btn = Gtk.Button(label="Ripristina fabbrica (Ciano/Ambra)")
+        pw_reset_btn = Gtk.Button(label="Restore Factory (Cyan/Amber)")
         pw_reset_btn.connect("clicked", self._on_power_restore_factory)
         pw_row.append(pw_save_btn)
         pw_row.append(pw_reset_btn)
@@ -1987,7 +2001,7 @@ class MainWindow(Adw.ApplicationWindow):
         # Dedicated Touchpad Backlight Always-On / Auto-Off firmware control (only when zone == 'touchpad')
         self.ch_touchpad_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         insp.append(self.ch_touchpad_box)
-        tp_lbl = Gtk.Label(label="COMPORTAMENTO LUCE TOUCHPAD (BIOS / WMI — SEMPRE ACCESA)", xalign=0)
+        tp_lbl = Gtk.Label(label="TOUCHPAD BACKLIGHT BEHAVIOR (BIOS / WMI — ALWAYS ON)", xalign=0)
         tp_lbl.add_css_class("section-title")
         self.ch_tp_status_lbl = Gtk.Label(label="", xalign=0)
         self.ch_tp_status_lbl.add_css_class("muted")
@@ -2001,7 +2015,7 @@ class MainWindow(Adw.ApplicationWindow):
             b.connect("clicked", self._on_touchpad_fw_mode, mkey)
             self.ch_tp_btn_row.append(b)
             self.ch_tp_mode_btns[mkey] = b
-        tp_probe_btn = Gtk.Button(label="Verifica BIOS/WMI")
+        tp_probe_btn = Gtk.Button(label="Check BIOS/WMI")
         tp_probe_btn.connect("clicked", self._on_touchpad_fw_probe)
         self.ch_tp_btn_row.append(tp_probe_btn)
         self.ch_touchpad_box.append(tp_lbl)
@@ -2039,7 +2053,7 @@ class MainWindow(Adw.ApplicationWindow):
             mode = part.get("mode", "color")
             on = bool(part.get("enabled", True)) and mode != "off"
             mode_lbl = CHASSIS_MODES.get(mode, (mode,))[0]
-            self.zone_sublabels[z.key].set_text(mode_lbl if on else "Spenta")
+            self.zone_sublabels[z.key].set_text(mode_lbl if on else "Off")
             col = part["color"] if on else "#2a3240"
             if on and mode in ("aurora", "rainbow_wave", "spectrum"):
                 css = "box { background: linear-gradient(135deg, #00ff88, #00e5ff, #b026ff); border-radius: 7px; }"
@@ -2069,7 +2083,7 @@ class MainWindow(Adw.ApplicationWindow):
             tb.set_active(spd == part.get("speed", "medium"))
 
         c1_show = self.chassis_brush_color if mode == "per_led" else part["color"]
-        self.ch_c1_lbl.set_text("COLORE PENNELLO (PER-LED)" if mode == "per_led" else "COLORE PRIMARIO")
+        self.ch_c1_lbl.set_text("BRUSH COLOR (PER-LED)" if mode == "per_led" else "PRIMARY COLOR")
         self.ch_c1_btn.set_rgba(_rgba_from_hex(c1_show))
         self.ch_c1_hex.set_text(c1_show.upper())
 
@@ -2088,23 +2102,23 @@ class MainWindow(Adw.ApplicationWindow):
         bios_v = info.get("bios_version", "?")
         if info.get("supported") is True:
             cur = info.get("mode")
-            cur_lbl = TP_MODES[cur][0] if cur in TP_MODES else "Supportato"
+            cur_lbl = TP_MODES[cur][0] if cur in TP_MODES else "Supported"
             self.ch_tp_status_lbl.set_text(
-                f"Stato attuale: {cur_lbl} (BIOS {bios_v} via {info.get('backend')}). "
-                "La modifica viene applicata al firmware (richiede password amministratore)."
+                f"Current state: {cur_lbl} (BIOS {bios_v} via {info.get('backend')}). "
+                "Changes are applied to firmware immediately (requires administrator password)."
             )
             for mk, btn in self.ch_tp_mode_btns.items():
                 btn.set_sensitive(True)
         elif info.get("supported") is False:
             self.ch_tp_status_lbl.set_text(
-                f"Il BIOS attuale ({bios_v}) spegne il touchpad dopo ~10s di inattività e non espone ancora il comando «Sempre accesa». "
-                "Aggiornando il BIOS Dell dell'Area-51 AA16250 alla versione 2.2.0 o successiva (evitando la 2.7.0), questi pulsanti si attiveranno automaticamente."
+                f"Current BIOS ({bios_v}) automatically turns off the touchpad after ~10s of inactivity and does not expose an Always-On toggle yet. "
+                "Update your Area-51 AA16250 BIOS to version 2.2.0 or newer (avoiding 2.7.0) and these buttons will unlock automatically."
             )
             for btn in self.ch_tp_mode_btns.values():
                 btn.set_sensitive(False)
         else:
             self.ch_tp_status_lbl.set_text(
-                f"BIOS rilevato: {bios_v}. Clicca «Sempre accesa» o «Verifica BIOS/WMI» per controllare il supporto nel firmware (richiede password amministratore)."
+                f"Detected BIOS: {bios_v}. Click “Always On” or “Check BIOS/WMI” to probe firmware support (requires administrator password)."
             )
             for btn in self.ch_tp_mode_btns.values():
                 btn.set_sensitive(True)
@@ -2116,12 +2130,12 @@ class MainWindow(Adw.ApplicationWindow):
             GLib.idle_add(self._sync_touchpad_fw_ui)
             GLib.idle_add(self._refresh_hardware_info)
             if info.get("supported"):
-                GLib.idle_add(self._toast, f"Controllo Touchpad rilevato ({info.get('backend')})")
+                GLib.idle_add(self._toast, f"Touchpad Backlight control detected ({info.get('backend')})")
             else:
-                GLib.idle_add(self._toast, f"BIOS {info.get('bios_version')}: controllo Sempre accesa non presente")
+                GLib.idle_add(self._toast, f"BIOS {info.get('bios_version')}: Always-On toggle not present")
             return []
 
-        self.worker.submit_task("Verifica BIOS/WMI Touchpad", _task)
+        self.worker.submit_task("Checking BIOS/WMI Touchpad", _task)
 
     def _on_touchpad_fw_mode(self, _btn, mode: str) -> None:
         lbl = TP_MODES[mode][0]
@@ -2131,7 +2145,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.tp_fw_info = info
             GLib.idle_add(self._sync_touchpad_fw_ui)
             GLib.idle_add(self._refresh_hardware_info)
-            GLib.idle_add(self._toast, f"Luce Touchpad impostata su: {lbl}")
+            GLib.idle_add(self._toast, f"Touchpad Backlight set to: {lbl}")
             return []
 
         self.worker.submit_task(f"Touchpad → {lbl}", _task)
@@ -2264,7 +2278,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.sync_chassis_inspector()
         self.chassis_canvas.queue_draw()
         self.schedule_apply("chassis", immediate=True)
-        self._toast("Stile copiato su tutte le 6 zone dello chassis")
+        self._toast("Style copied to all 6 chassis zones")
 
     def _on_power_save_slots(self, _btn) -> None:
         part = self.cfg["chassis"]["parts"]["power"]
@@ -2273,7 +2287,7 @@ class MainWindow(Adw.ApplicationWindow):
         part["mode"] = "color"
         save_config(self.cfg)
         self.worker.submit_task(
-            f"Salvataggio Tasto Power ({ac_hex.upper()})",
+            f"Saving Power Button ({ac_hex.upper()})",
             lambda c=ac_hex: apply_power_button_persistent(c, c),
         )
 
@@ -2284,10 +2298,10 @@ class MainWindow(Adw.ApplicationWindow):
         save_config(self.cfg)
         self.sync_chassis_inspector()
         self.chassis_canvas.queue_draw()
-        self.worker.submit_task("Ripristino Power di fabbrica", restore_factory_power_button)
+        self.worker.submit_task("Restoring Factory Power Button", restore_factory_power_button)
 
     # =======================================================================
-    # PAGE 4: SCENE & PROFILI
+    # PAGE 4: SCENES & PROFILES
     # =======================================================================
 
     def _build_scenes_page(self) -> Gtk.ScrolledWindow:
@@ -2310,17 +2324,17 @@ class MainWindow(Adw.ApplicationWindow):
         scard.add_css_class("card-panel")
         root.append(scard)
 
-        slbl = Gtk.Label(label="SALVA CONFIGURAZIONE ATTUALE COME SCENA", xalign=0)
+        slbl = Gtk.Label(label="SAVE CURRENT LIGHTING AS A SCENE", xalign=0)
         slbl.add_css_class("section-title")
         scard.append(slbl)
 
         srow = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         scard.append(srow)
         self.scene_name_entry = Gtk.Entry()
-        self.scene_name_entry.set_placeholder_text("Es. Gaming, Lavoro, Notte, Cinema...")
+        self.scene_name_entry.set_placeholder_text("e.g. Gaming, Work, Night, Cinema...")
         self.scene_name_entry.set_hexpand(True)
         self.scene_name_entry.connect("activate", self._on_save_scene)
-        save_btn = Gtk.Button(label="Salva Scena")
+        save_btn = Gtk.Button(label="Save Scene")
         save_btn.add_css_class("suggested-action")
         save_btn.connect("clicked", self._on_save_scene)
         srow.append(self.scene_name_entry)
@@ -2331,7 +2345,7 @@ class MainWindow(Adw.ApplicationWindow):
         lcard.add_css_class("card-panel")
         root.append(lcard)
 
-        llbl = Gtk.Label(label="SCENE SALVATE", xalign=0)
+        llbl = Gtk.Label(label="SAVED SCENES", xalign=0)
         llbl.add_css_class("section-title")
         lcard.append(llbl)
 
@@ -2343,18 +2357,18 @@ class MainWindow(Adw.ApplicationWindow):
         icard.add_css_class("card-panel")
         root.append(icard)
 
-        ilbl = Gtk.Label(label="AZIONI RAPIDE & AUTOMAZIONE", xalign=0)
+        ilbl = Gtk.Label(label="QUICK ACTIONS & CLI AUTOMATION", xalign=0)
         ilbl.add_css_class("section-title")
         icard.append(ilbl)
 
         arow = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         icard.append(arow)
 
-        off_btn = Gtk.Button(label="Spegni tutti i LED")
+        off_btn = Gtk.Button(label="Turn All LEDs Off")
         off_btn.connect("clicked", lambda _b: self._quick_power(False))
-        on_btn = Gtk.Button(label="Accendi tutti i LED")
+        on_btn = Gtk.Button(label="Turn All LEDs On")
         on_btn.connect("clicked", lambda _b: self._quick_power(True))
-        reset_btn = Gtk.Button(label="Ripristina predefiniti (Aurora)")
+        reset_btn = Gtk.Button(label="Reset Defaults (Aurora)")
         reset_btn.connect("clicked", self._on_reset_defaults)
         arow.append(on_btn)
         arow.append(off_btn)
@@ -2362,11 +2376,11 @@ class MainWindow(Adw.ApplicationWindow):
 
         cli_info = Gtk.Label(
             label=(
-                "Ripristino automatico attivo al login e al risveglio dallo sleep (servizio utente alienrgb-monitor).\n"
-                "Comandi rapidi da terminale o scorciatoie COSMIC:\n"
+                "Automatic lighting restore on login and resume is enabled (user service alienrgb-monitor).\n"
+                "Quick CLI commands for terminal or desktop shortcuts:\n"
                 "  alienrgb color ff0080       •  alienrgb theme aurora       •  alienrgb toggle\n"
                 "  alienrgb zone fan1 00ff88   •  alienrgb led 13 ff0000      •  alienrgb key w ff0000\n"
-                "  alienrgb brightness 50      •  alienrgb scene Gaming      •  alienrgb touchpad-backlight always-on"
+                "  alienrgb brightness 50      •  alienrgb scene Gaming       •  alienrgb touchpad-backlight always-on"
             ),
             xalign=0,
         )
@@ -2382,7 +2396,7 @@ class MainWindow(Adw.ApplicationWindow):
             self.scenes_list_box.remove(child)
         scenes = self.cfg.get("scenes", {})
         if not scenes:
-            empty = Gtk.Label(label="Nessuna scena salvata. Crea la tua prima scena qui sopra!", xalign=0)
+            empty = Gtk.Label(label="No saved scenes yet. Create your first scene above!", xalign=0)
             empty.add_css_class("muted")
             self.scenes_list_box.append(empty)
             return
@@ -2402,11 +2416,11 @@ class MainWindow(Adw.ApplicationWindow):
             lbl = Gtk.Label(label=name, xalign=0)
             lbl.set_hexpand(True)
 
-            load_btn = Gtk.Button(label="Carica")
+            load_btn = Gtk.Button(label="Load")
             load_btn.add_css_class("suggested-action")
             load_btn.connect("clicked", self._on_load_scene, name)
 
-            del_btn = Gtk.Button(label="Elimina")
+            del_btn = Gtk.Button(label="Delete")
             del_btn.add_css_class("destructive-action")
             del_btn.connect("clicked", self._on_delete_scene, name)
 
@@ -2419,25 +2433,25 @@ class MainWindow(Adw.ApplicationWindow):
     def _on_save_scene(self, *_args) -> None:
         name = self.scene_name_entry.get_text().strip()
         if not name:
-            self._toast("Inserisci un nome per la scena")
+            self._toast("Enter a name for the scene")
             return
         save_scene(self.cfg, name)
         save_config(self.cfg)
         self.scene_name_entry.set_text("")
         self._rebuild_scenes_list()
-        self._toast(f"Scena «{name}» salvata")
+        self._toast(f"Scene “{name}” saved")
 
     def _on_load_scene(self, _btn, name: str) -> None:
         if load_scene(self.cfg, name):
             self._sync_all_ui()
             self.schedule_apply("all", immediate=True)
-            self._toast(f"Scena «{name}» caricata")
+            self._toast(f"Scene “{name}” loaded")
 
     def _on_delete_scene(self, _btn, name: str) -> None:
         self.cfg["scenes"].pop(name, None)
         save_config(self.cfg)
         self._rebuild_scenes_list()
-        self._toast(f"Scena «{name}» eliminata")
+        self._toast(f"Scene “{name}” deleted")
 
     def _quick_power(self, on: bool) -> None:
         self.cfg["enabled"] = on
@@ -2452,7 +2466,7 @@ class MainWindow(Adw.ApplicationWindow):
         self.cfg["scenes"] = scenes
         self._sync_all_ui()
         self.schedule_apply("all", immediate=True)
-        self._toast("Impostazioni predefinite ripristinate")
+        self._toast("Default settings restored")
 
     # =======================================================================
     # Full UI synchronization
@@ -2487,6 +2501,7 @@ class AlienRGBApp(Adw.Application):
     def do_startup(self) -> None:
         Adw.Application.do_startup(self)
         Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+        Gtk.Window.set_default_icon_name(APP_ID)
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS.encode("utf-8"))
         Gtk.StyleContext.add_provider_for_display(

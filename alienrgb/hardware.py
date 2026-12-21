@@ -54,7 +54,7 @@ def find_hidraw(vendor: int, products: tuple[int, ...] | None = None) -> tuple[s
             continue
         if bus == 0x03 and vid == vendor and (products is None or pid in products):
             return "/dev/" + uevent.split("/")[4], pid
-    raise DeviceNotFound(f"Nessun dispositivo HID {vendor:04x}:* trovato")
+    raise DeviceNotFound(f"No USB HID device {vendor:04x}:* found")
 
 
 def runtime_dir() -> str:
@@ -81,7 +81,7 @@ class HidRaw:
             self.fd = os.open(path, os.O_RDWR | os.O_NONBLOCK)
         except PermissionError as err:
             raise DeviceAccessError(
-                f"Permessi insufficienti su {path}. Verifica le regole udev in /etc/udev/rules.d/70-alienrgb.rules"
+                f"Insufficient permissions on {path}. Check udev rules in /usr/lib/udev/rules.d/70-alienrgb.rules or /etc/udev/rules.d/70-alienrgb.rules"
             ) from err
 
     def close(self) -> None:
@@ -210,7 +210,7 @@ class ELCController:
     def configuration(self) -> tuple[int, int]:
         r = self.transfer(bytes((0x03, CMD_REPORT, 0x02)), delay=0.01)
         if len(r) < 6 or r[1] != CMD_REPORT or not r[5]:
-            raise RuntimeError(f"Risposta configurazione AW-ELC inattesa: {r[:8].hex()}")
+            raise RuntimeError(f"Unexpected AW-ELC configuration response: {r[:8].hex()}")
         self.platform = (r[3] << 8) | r[4]
         self.zone_count = r[5]
         return self.platform, self.zone_count

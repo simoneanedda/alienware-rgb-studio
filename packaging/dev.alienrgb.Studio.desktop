@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Alienware RGB Studio
+GenericName=Alienware RGB Lighting Controller
+Comment=Control all 134 RGB LEDs on your Alienware laptop (per-key keyboard, Aurora light bar, touchpad, fans, lid logo, power button)
+Exec=/usr/bin/alienrgb
+Icon=dev.alienrgb.Studio
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+Keywords=alienware;rgb;led;lighting;keyboard;aurora;awcc;touchpad;
+StartupWMClass=dev.alienrgb.Studio

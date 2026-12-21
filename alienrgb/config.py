@@ -164,7 +164,7 @@ def apply_solid_color_to_config(cfg: dict, hex_color: str) -> dict:
 def apply_theme_to_config(cfg: dict, theme_id: str) -> dict:
     theme = next((t for t in FULL_THEMES if t["id"] == theme_id), None)
     if not theme:
-        raise ValueError(f"Tema sconosciuto: {theme_id}")
+        raise ValueError(f"Unknown theme: {theme_id}")
     cfg["enabled"] = True
     cfg["keyboard"].update(theme["keyboard"])
     c1, c2 = theme["chassis_colors"]

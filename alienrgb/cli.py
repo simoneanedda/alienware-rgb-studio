@@ -49,70 +49,70 @@ _HEX_RE = re.compile(r"^#?[0-9a-fA-F]{6}$")
 
 def _parse_hex(val: str) -> str:
     if not _HEX_RE.match(val.strip()):
-        raise argparse.ArgumentTypeError(f"Colore esadecimale non valido: {val!r} (esempio: 00e5ff o #ff0080)")
+        raise argparse.ArgumentTypeError(f"Invalid hex color: {val!r} (example: 00e5ff or #ff0080)")
     return "#" + val.strip().lstrip("#").lower()
 
 
 def _emit_errors(errors: list[str]) -> int:
     for err in errors:
-        print(f"Errore: {err}", file=sys.stderr)
+        print(f"Error: {err}", file=sys.stderr)
     return 1 if errors else 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="alienrgb",
-        description="Alienware RGB Studio — Controllo completo dei 134 LED di Alienware 16 Area-51 (AA16250)",
+        description="Alienware RGB Studio — Full 134-LED RGB controller for Alienware 16 Area-51 (AA16250)",
     )
     parser.add_argument("--version", action="version", version=f"alienrgb {__version__}")
     sub = parser.add_subparsers(dest="cmd")
 
-    sub.add_parser("gui", help="Apri l'interfaccia grafica (predefinito se eseguito senza argomenti)")
-    sub.add_parser("probe", help="Verifica i controller USB HID collegati")
-    sub.add_parser("status", help="Mostra stato hardware, temperature, ventole e configurazione attuale")
-    sub.add_parser("apply", help="Riapplica la configurazione salvata ai LED")
-    sub.add_parser("on", help="Accendi tutti i LED")
-    sub.add_parser("off", help="Spegni tutti i LED")
-    sub.add_parser("toggle", help="Alterna accensione/spegnimento di tutti i LED")
-    sub.add_parser("monitor", help="Avvia il demone leggero di ripristino automatico al login/risveglio")
+    sub.add_parser("gui", help="Launch the graphical interface (default when run without arguments)")
+    sub.add_parser("probe", help="Detect connected USB HID RGB controllers")
+    sub.add_parser("status", help="Show hardware status, BIOS info, temperatures, fans, and active configuration")
+    sub.add_parser("apply", help="Re-apply the saved lighting configuration to the LEDs")
+    sub.add_parser("on", help="Turn all LEDs on")
+    sub.add_parser("off", help="Turn all LEDs off")
+    sub.add_parser("toggle", help="Toggle all LEDs on/off")
+    sub.add_parser("monitor", help="Run the lightweight background login/resume restore daemon")
 
-    p_br = sub.add_parser("brightness", help="Imposta luminosità globale (0-100)")
+    p_br = sub.add_parser("brightness", help="Set global or per-controller brightness (0-100)")
     p_br.add_argument("percent", type=int, choices=range(0, 101), metavar="0-100")
     p_br.add_argument("--target", choices=("all", "keyboard", "chassis"), default="all")
 
-    p_col = sub.add_parser("color", help="Imposta un colore statico su TUTTI i 134 LED del PC")
+    p_col = sub.add_parser("color", help="Set a single static color across all 134 LEDs")
     p_col.add_argument("hex_color", type=_parse_hex, metavar="RRGGBB")
 
-    p_theme = sub.add_parser("theme", help="Applica un tema completo a tastiera e chassis")
+    p_theme = sub.add_parser("theme", help="Apply a curated full-PC theme to keyboard and chassis")
     p_theme.add_argument("name", choices=[t["id"] for t in FULL_THEMES])
 
-    p_eff = sub.add_parser("effect", help="Imposta un effetto su tastiera e/o chassis")
+    p_eff = sub.add_parser("effect", help="Apply a lighting effect to keyboard and/or chassis")
     p_eff.add_argument("mode", choices=("static", "gradient", "aurora", "rainbow_wave", "spectrum", "breathing", "morph", "pulse", "scanner", "off"))
     p_eff.add_argument("--color", type=_parse_hex, default=None)
     p_eff.add_argument("--color2", type=_parse_hex, default=None)
     p_eff.add_argument("--speed", choices=SPEED_ORDER, default=None)
     p_eff.add_argument("--target", choices=("all", "keyboard", "chassis"), default="all")
 
-    p_zone = sub.add_parser("zone", help="Configura una singola zona (keyboard, shelf, touchpad, logo, fan1, fan2, power)")
+    p_zone = sub.add_parser("zone", help="Configure a single zone (keyboard, shelf, touchpad, logo, fan1, fan2, power)")
     p_zone.add_argument("zone_name", choices=("keyboard", *[z.key for z in CHASSIS_ZONES]))
-    p_zone.add_argument("color", help="Colore esadecimale (es. ff0080) oppure 'off' oppure 'firmware' (solo power)")
-    p_zone.add_argument("--mode", default=None, help="Modalità opzionale (color, gradient, aurora, rainbow_wave, breathing, spectrum, morph, pulse, scanner)")
+    p_zone.add_argument("color", help="Hex color (e.g. ff0080), 'off', or 'firmware' (power button only)")
+    p_zone.add_argument("--mode", default=None, help="Optional mode (color, gradient, aurora, rainbow_wave, breathing, spectrum, morph, pulse, scanner)")
     p_zone.add_argument("--color2", type=_parse_hex, default=None)
     p_zone.add_argument("--speed", choices=SPEED_ORDER, default=None)
 
-    p_led = sub.add_parser("led", help="Imposta il colore di uno specifico LED dello chassis (0..40)")
+    p_led = sub.add_parser("led", help="Set the color of a specific chassis LED (0..40)")
     p_led.add_argument("led_id", type=int, choices=ALL_CHASSIS_LEDS, metavar="0-40")
     p_led.add_argument("hex_color", type=_parse_hex, metavar="RRGGBB")
 
-    p_key = sub.add_parser("key", help="Imposta il colore di un singolo tasto della tastiera (es. w, esc, enter, f1)")
-    p_key.add_argument("key_name", help="Nome tasto (es. w, a, s, d, esc, enter, f1..f12) oppure ID LED numerico (0..139)")
+    p_key = sub.add_parser("key", help="Set the color of an individual key (e.g. w, esc, enter, f1)")
+    p_key.add_argument("key_name", help="Key name (e.g. w, a, s, d, esc, enter, f1..f12) or numeric LED ID (0..139)")
     p_key.add_argument("hex_color", type=_parse_hex, metavar="RRGGBB")
 
-    p_pwr = sub.add_parser("power-led", help="Imposta in modo persistente il tasto Power (LED 27) negli stati AC/Batteria")
-    p_pwr.add_argument("color", help="Colore AC esadecimale oppure 'factory' per ripristinare Ciano/Ambra Dell")
-    p_pwr.add_argument("--battery", type=_parse_hex, default=None, help="Colore opzionale su batteria")
+    p_pwr = sub.add_parser("power-led", help="Persistently set Power Button (LED 27) AC/Battery hardware slots")
+    p_pwr.add_argument("color", help="AC hex color or 'factory' to restore Dell Cyan/Amber defaults")
+    p_pwr.add_argument("--battery", type=_parse_hex, default=None, help="Optional battery color")
 
-    p_tp = sub.add_parser("touchpad-backlight", help="Imposta comportamento luce touchpad via BIOS/WMI (always-on, auto-off, disabled, status)")
+    p_tp = sub.add_parser("touchpad-backlight", help="Configure BIOS/WMI touchpad backlight behavior (always-on, auto-off, disabled, status)")
     p_tp.add_argument("state", nargs="?", default="status", choices=("status", "always-on", "auto-off", "disabled"))
 
     # Internal helper invoked via pkexec
@@ -120,10 +120,10 @@ def main(argv: list[str] | None = None) -> int:
     p_fw.add_argument("action", choices=("probe", "set"))
     p_fw.add_argument("mode", nargs="?", default=None)
 
-    sub.add_parser("scenes", help="Elenca le scene salvate")
-    p_sc = sub.add_parser("scene", help="Carica o salva una scena")
-    p_sc.add_argument("name", help="Nome della scena")
-    p_sc.add_argument("--save", action="store_true", help="Salva la configurazione corrente con questo nome")
+    sub.add_parser("scenes", help="List saved lighting scenes")
+    p_sc = sub.add_parser("scene", help="Load or save a named lighting scene")
+    p_sc.add_argument("name", help="Scene name")
+    p_sc.add_argument("--save", action="store_true", help="Save the current configuration under this name")
 
     args = parser.parse_args(argv)
 
@@ -156,29 +156,29 @@ def main(argv: list[str] | None = None) -> int:
                 info = probe_touchpad_backlight()
                 if not info["supported"]:
                     print(
-                        f"Touchpad Backlight: NON supportato dal BIOS attuale ({info['bios_version']}).\n"
-                        "Dell ha aggiunto il controllo «Sempre accesa» su Alienware 16 Area-51 AA16250 dal BIOS 2.2.0+."
+                        f"Touchpad Backlight: NOT supported by current BIOS ({info['bios_version']}).\n"
+                        "Dell added the 'Always On' option for Alienware 16 Area-51 AA16250 starting with BIOS 2.2.0+."
                     )
                     return 0
-                mode_lbl = TP_MODES[info["mode"]][0] if info.get("mode") in TP_MODES else "Sconosciuto"
+                mode_lbl = TP_MODES[info["mode"]][0] if info.get("mode") in TP_MODES else "Unknown"
                 print(f"Touchpad Backlight: {mode_lbl} (backend: {info['backend']}, BIOS {info['bios_version']})")
                 return 0
             target_mode = cli_map[args.state]
             info = set_touchpad_backlight(target_mode)
-            print(f"Touchpad Backlight impostato su: {TP_MODES[target_mode][0]} (backend: {info['backend']})")
+            print(f"Touchpad Backlight set to: {TP_MODES[target_mode][0]} (backend: {info['backend']})")
             return 0
         except Exception as err:
-            print(f"Errore: {err}", file=sys.stderr)
+            print(f"Error: {err}", file=sys.stderr)
             return 1
 
     if args.cmd == "probe":
         info = probe_hardware()
         if info["chassis"]:
             c = info["chassis"]
-            print(f"Chassis (AW-ELC): {c['path']}  {c['vid']}:{c['pid']}  fw={c['firmware']}  platform={c['platform']}  zone={c['zones']}")
+            print(f"Chassis (AW-ELC):  {c['path']}  {c['vid']}:{c['pid']}  fw={c['firmware']}  platform={c['platform']}  zones={c['zones']}")
         if info["keyboard"]:
             k = info["keyboard"]
-            print(f"Tastiera (Darfon): {k['path']}  {k['vid']}:{k['pid']}  mode={k['mode']}")
+            print(f"Keyboard (Darfon): {k['path']}  {k['vid']}:{k['pid']}  mode={k['mode']}")
         return _emit_errors(info["errors"])
 
     if args.cmd == "status":
@@ -187,23 +187,23 @@ def main(argv: list[str] | None = None) -> int:
         cfg = load_config()
         bios = get_bios_info()
         tp_fw = quick_touchpad_backlight_info()
-        print(f"Modello:     {sysinfo['model']}  (BIOS {bios['version']})")
+        print(f"Model:       {sysinfo['model']}  (BIOS {bios['version']})")
         if tp_fw["supported"] is True:
-            tp_st = TP_MODES[tp_fw["mode"]][0] if tp_fw.get("mode") in TP_MODES else f"Supportato ({tp_fw['backend']})"
+            tp_st = TP_MODES[tp_fw["mode"]][0] if tp_fw.get("mode") in TP_MODES else f"Supported ({tp_fw['backend']})"
         elif tp_fw["supported"] is False:
-            tp_st = f"Auto-off hardware (BIOS {bios['version']} — richiede BIOS 2.2.0+ per Sempre accesa)"
+            tp_st = f"Hardware auto-off (BIOS {bios['version']} — requires BIOS 2.2.0+ for Always On)"
         else:
-            tp_st = "Non verificato (esegui 'alienrgb touchpad-backlight status')"
+            tp_st = "Not probed yet (run 'alienrgb touchpad-backlight status')"
         print(f"Touchpad BL: {tp_st}")
-        print(f"Luci:        {'ACCESE' if cfg['enabled'] else 'SPENTE'}  (luminosità globale: {cfg['brightness']}%)")
-        print(f"Tastiera:    mode={cfg['keyboard']['mode']}  colore={cfg['keyboard']['color']}")
+        print(f"Lights:      {'ON' if cfg['enabled'] else 'OFF'}  (global brightness: {cfg['brightness']}%)")
+        print(f"Keyboard:    mode={cfg['keyboard']['mode']}  color={cfg['keyboard']['color']}")
         for z in CHASSIS_ZONES:
             p = cfg["chassis"]["parts"][z.key]
             st = "ON" if p["enabled"] else "OFF"
-            print(f"  {z.key:10s} [{st}] mode={p['mode']:12s} color={p['color']} ({len(z.leds)} LED)")
+            print(f"  {z.key:10s} [{st}] mode={p['mode']:12s} color={p['color']} ({len(z.leds)} LEDs)")
         if hw["chassis"]:
             c = hw["chassis"]
-            print(f"AW-ELC:      {c['path']} fw {c['firmware']} platform {c['platform']} ({c['zones']} zone)")
+            print(f"AW-ELC:      {c['path']} fw {c['firmware']} platform {c['platform']} ({c['zones']} zones)")
         if hw["keyboard"]:
             k = hw["keyboard"]
             print(f"Darfon KB:   {k['path']} pid {k['pid']} mode {k['mode']}")
@@ -356,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
         elif kname in KEY_ID_TO_LEDS:
             lids = KEY_ID_TO_LEDS[kname]
         else:
-            print(f"Tasto sconosciuto: {kname!r}. Esempi validi: esc, f1..f12, w, a, s, d, enter, space, left, up", file=sys.stderr)
+            print(f"Unknown key: {kname!r}. Valid examples: esc, f1..f12, w, a, s, d, enter, space, left, up", file=sys.stderr)
             return 2
         cfg["enabled"] = True
         cfg["keyboard"]["mode"] = "per_key"
@@ -371,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
             if not errs:
                 cfg["chassis"]["parts"]["power"]["mode"] = "firmware"
                 save_config(cfg)
-                print("Tasto Power ripristinato ai colori di fabbrica (Ciano AC / Ambra Batteria).")
+                print("Power Button restored to Dell factory defaults (Cyan AC / Amber Battery).")
             return _emit_errors(errs)
         ac_col = _parse_hex(args.color)
         errs = apply_power_button_persistent(ac_col, args.battery)
@@ -380,13 +380,13 @@ def main(argv: list[str] | None = None) -> int:
             cfg["chassis"]["parts"]["power"]["mode"] = "color"
             cfg["chassis"]["parts"]["power"]["color"] = ac_col
             save_config(cfg)
-            print(f"Tasto Power salvato su AC={ac_col}, Batteria={args.battery or ac_col}.")
+            print(f"Power Button saved to AC={ac_col}, Battery={args.battery or ac_col}.")
         return _emit_errors(errs)
 
     if args.cmd == "scenes":
         names = sorted(cfg["scenes"].keys())
         if not names:
-            print("Nessuna scena salvata. Usa 'alienrgb scene Nome --save' o l'interfaccia grafica.")
+            print("No saved scenes yet. Use 'alienrgb scene Name --save' or the graphical interface.")
         else:
             for n in names:
                 print(n)
@@ -396,10 +396,10 @@ def main(argv: list[str] | None = None) -> int:
         if args.save:
             save_scene(cfg, args.name)
             save_config(cfg)
-            print(f"Scena {args.name!r} salvata.")
+            print(f"Scene {args.name!r} saved.")
             return 0
         if not load_scene(cfg, args.name):
-            print(f"Scena {args.name!r} non trovata.", file=sys.stderr)
+            print(f"Scene {args.name!r} not found.", file=sys.stderr)
             return 1
         save_config(cfg)
         return _emit_errors(apply_all(cfg))

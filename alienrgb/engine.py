@@ -134,7 +134,7 @@ def apply_all(cfg: dict, target: str = "all") -> list[str]:
     missing = 0
     targets = []
     if target in ("all", "keyboard"):
-        targets.append(("Tastiera", apply_keyboard))
+        targets.append(("Keyboard", apply_keyboard))
     if target in ("all", "chassis"):
         targets.append(("Chassis", apply_chassis))
 
@@ -148,7 +148,7 @@ def apply_all(cfg: dict, target: str = "all") -> list[str]:
                 errors.append(f"{name}: {err}")
 
     if missing == len(targets) and targets:
-        errors.append("Nessun controller RGB trovato.")
+        errors.append("No RGB controllers found.")
     return errors
 
 
@@ -162,7 +162,7 @@ def apply_power_button_persistent(ac_hex: str, dc_hex: str | None = None) -> lis
                 ctrl.set_power_button_states(27, ac, dc)
             return []
         except Exception as err:
-            return [f"Tasto Power: {err}"]
+            return [f"Power Button: {err}"]
 
 
 def restore_factory_power_button() -> list[str]:
@@ -173,7 +173,7 @@ def restore_factory_power_button() -> list[str]:
                 ctrl.restore_factory_power_button(27)
             return []
         except Exception as err:
-            return [f"Tasto Power: {err}"]
+            return [f"Power Button: {err}"]
 
 
 def probe_hardware() -> dict:
@@ -204,5 +204,5 @@ def probe_hardware() -> dict:
                     "mode": f"0x{st:02x}",
                 }
         except Exception as err:
-            out["errors"].append(f"Tastiera (Darfon): {err}")
+            out["errors"].append(f"Keyboard (Darfon): {err}")
     return out

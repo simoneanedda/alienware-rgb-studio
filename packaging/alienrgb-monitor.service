@@ -1,5 +1,5 @@
 [Unit]
-Description=Alienware RGB Studio — Ripristino automatico LED al login e al risveglio
+Description=Alienware RGB Studio — Automatic LED restore on login and resume
 After=graphical-session.target
 
 [Service]
