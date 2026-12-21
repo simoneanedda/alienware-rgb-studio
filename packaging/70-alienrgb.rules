@@ -1,0 +1,11 @@
+# Alienware RGB Studio — non-root USB HID & WMI access
+# Grants the logged-in desktop user rw access to Alienware AW-ELC chassis
+# controllers and Darfon per-key RGB keyboards via hidraw without detaching
+# kernel drivers.
+
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="187c", ATTRS{idProduct}=="0550|0551|0552", TAG+="uaccess", MODE="0660", GROUP="plugdev"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0d62", TAG+="uaccess", MODE="0660", GROUP="plugdev"
+
+# Thermal profile and fan boost (kernel alienware-wmi driver)
+ACTION=="add|change", SUBSYSTEM=="platform-profile", RUN+="/bin/sh -c 'chgrp plugdev /sys%p/profile /sys/firmware/acpi/platform_profile 2>/dev/null || true; chmod g+w /sys%p/profile /sys/firmware/acpi/platform_profile 2>/dev/null || true'"
+ACTION=="add|change", SUBSYSTEM=="hwmon", ATTR{name}=="alienware_wmi", RUN+="/bin/sh -c 'chgrp plugdev /sys%p/fan*_boost 2>/dev/null || true; chmod g+w /sys%p/fan*_boost 2>/dev/null || true'"

@@ -1,0 +1,4791 @@
+{
+  "DeviceInfo": {
+    "VID": "0x187C",
+    "PID": "0x0551",
+    "Model": "0x1303_Upsell",
+    "Name": "Alienware 16 Area-51 AA16250",
+    "DeviceType": 1,
+    "SupportedInterfaces": 5,
+    "SupportedKeyboardLayout": 1,
+    "ConvertPredefinedAnimation": true
+  },
+  "LigthingInfo": {
+    "MainLedID": 27,
+    "Leds": [
+      {
+        "ID": 0,
+        "Description": "Thermal_Shelf Zone 1",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 0
+      },
+      {
+        "ID": 1,
+        "Description": "Thermal_Shelf Zone 2",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 1
+      },
+      {
+        "ID": 2,
+        "Description": "Thermal_Shelf Zone 3",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 2
+      },
+      {
+        "ID": 3,
+        "Description": "Thermal_Shelf Zone 4",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 3
+      },
+      {
+        "ID": 4,
+        "Description": "Thermal_Shelf Zone 5",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 4
+      },
+      {
+        "ID": 5,
+        "Description": "Thermal_Shelf Zone 6",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 4
+      },
+      {
+        "ID": 6,
+        "Description": "Thermal_Shelf Zone 7",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 6
+      },
+      {
+        "ID": 7,
+        "Description": "Thermal_Shelf Zone 8",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 7
+      },
+      {
+        "ID": 8,
+        "Description": "Thermal_Shelf Zone 9",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 8
+      },
+      {
+        "ID": 9,
+        "Description": "Thermal_Shelf Zone 10",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 9
+      },
+      {
+        "ID": 10,
+        "Description": "Thermal_Shelf Zone 11",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 10
+      },
+      {
+        "ID": 11,
+        "Description": "Thermal_Shelf Zone 12",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 11
+      },
+      {
+        "ID": 12,
+        "Description": "Thermal_Shelf Zone 13",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 12
+      },
+      {
+        "ID": 13,
+        "Description": "Thermal_Shelf Zone 14",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 13
+      },
+      {
+        "ID": 14,
+        "Description": "Thermal_Shelf Zone 15",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 14
+      },
+      {
+        "ID": 15,
+        "Description": "Thermal_Shelf Zone 16",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 15
+      },
+      {
+        "ID": 16,
+        "Description": "Thermal_Shelf Zone 17",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 16
+      },
+      {
+        "ID": 17,
+        "Description": "Thermal_Shelf Zone 18",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 17
+      },
+      {
+        "ID": 18,
+        "Description": "Thermal_Shelf Zone 19",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 18
+      },
+      {
+        "ID": 19,
+        "Description": "Thermal_Shelf Zone 20",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 19
+      },
+      {
+        "ID": 20,
+        "Description": "Thermal_Shelf Zone 21",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 10
+      },
+      {
+        "ID": 21,
+        "Description": "Thermal_Shelf Zone 22",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 22
+      },
+      {
+        "ID": 22,
+        "Description": "Thermal_Shelf Zone 23",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 22
+      },
+      {
+        "ID": 23,
+        "Description": "Thermal_Shelf Zone 24",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 23
+      },
+      {
+        "ID": 24,
+        "Description": "Thermal_Shelf Zone 25",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 24
+      },
+      {
+        "ID": 25,
+        "Description": "Thermal_Shelf Zone 26",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 25
+      },
+      {
+        "ID": 26,
+        "Description": "Thermal_Shelf Zone 27",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 26
+      },
+      {
+        "ID": 27,
+        "Description": "Power",
+        "CanBeTurnedOff": false,
+        "IsPowerStatusLED": true,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 27
+      },
+      {
+        "ID": 28,
+        "Description": "Alienhead",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 28
+      },
+      {
+        "ID": 29,
+        "Description": "Fan2",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 29
+      },
+      {
+        "ID": 30,
+        "Description": "Fan1",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 30
+      },
+      {
+        "ID": 31,
+        "Description": "Touchpad Zone 0",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 31
+      },
+      {
+        "ID": 32,
+        "Description": "Touchpad Zone 1",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 32
+      },
+      {
+        "ID": 33,
+        "Description": "Touchpad Zone 2",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 33
+      },
+      {
+        "ID": 34,
+        "Description": "Touchpad Zone 3",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 34
+      },
+      {
+        "ID": 35,
+        "Description": "Touchpad Zone 4",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 35
+      },
+      {
+        "ID": 36,
+        "Description": "Touchpad Zone 5",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 36
+      },
+      {
+        "ID": 37,
+        "Description": "Touchpad Zone 6",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 37
+      },
+      {
+        "ID": 38,
+        "Description": "Touchpad Zone 7",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 38
+      },
+      {
+        "ID": 39,
+        "Description": "Touchpad Zone 8",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 39
+      },
+      {
+        "ID": 40,
+        "Description": "Touchpad Zone 9",
+        "CanBeTurnedOff": true,
+        "IsPowerStatusLED": false,
+        "IsMacroModeAttached": false,
+        "PseudoDeviceIndex": 0,
+        "Location": 40
+      }
+    ],
+    "Groups": [
+      {
+        "ID": 1,
+        "Description": "Touchpad",
+        "LEDs": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      },
+      {
+        "ID": 2,
+        "Description": "Alienhead",
+        "LEDs": [
+          28
+        ]
+      },
+      {
+        "ID": 3,
+        "Description": "Fan1",
+        "LEDs": [
+          30
+        ]
+      },
+      {
+        "ID": 4,
+        "Description": "Fan2",
+        "LEDs": [
+          29
+        ]
+      },
+      {
+        "ID": 5,
+        "Description": "Thermal Shelf",
+        "LEDs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ]
+      }
+    ],
+    "Animations": [
+      {
+        "ID": 1,
+        "Description": "Morph",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            2000,
+            3000,
+            5000
+          ],
+          "NumberOfColorSupported": 2,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278190080,
+          4278190080
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 2,
+        "Description": "Pulse",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": true,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278190080
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 4,
+        "Description": "Color",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278190080
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 7,
+        "Description": "Breathing",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            1000,
+            3000,
+            5000
+          ],
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278190080
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1500,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1500,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 8,
+        "Description": "Spectrum",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            1500,
+            4500,
+            7500
+          ],
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294901760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4294901760
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4294944000
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4294967040
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4278222848
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4278239231
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4278190335
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 15,
+                "Duration": 642,
+                "Colors": [
+                  4286578816
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 16,
+        "Description": "Rainbow Wave",
+        "Capabilities": {
+          "SupportLevel": 2,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            1000,
+            3000,
+            5000
+          ],
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294901760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              0,
+              1,
+              2,
+              31,
+              30
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              3,
+              4,
+              32
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              5,
+              6,
+              33
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              7,
+              8
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              9,
+              10,
+              34
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              11,
+              12,
+              35
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              13,
+              14,
+              15,
+              36,
+              28
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              16,
+              17,
+              37
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              18,
+              19
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              20,
+              21,
+              38
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              22,
+              23,
+              39
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              24,
+              25,
+              26,
+              40,
+              29
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287668224
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281348336
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 17,
+        "Description": "Scanner (Knight Rider)",
+        "Capabilities": {
+          "SupportLevel": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": [
+            1000,
+            2000,
+            3000
+          ],
+          "NumberOfColorSupported": 1,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278190080
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              0
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 72,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 116,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 3436,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 64,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              1
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 81,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 130,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 3349,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 128,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              2
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 92,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 148,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 3256,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 192,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              3
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 106,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 170,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 3156,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 256,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              4
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 124,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 196,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 3048,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 320,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              5
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 147,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 226,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2931,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 384,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              6
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 176,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 260,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2804,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 448,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              7
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 212,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 288,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2676,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 512,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              8
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 256,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 308,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2548,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 576,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              9
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 309,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 319,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2420,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 640,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              10
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 372,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2292,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 704,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              11
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 436,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2164,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 768,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              12
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 500,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 2036,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 832,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              13
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 564,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1908,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 896,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              14
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 628,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1780,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 960,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              15
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 692,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1652,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1024,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              16
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 756,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1524,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1088,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              17
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 820,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1396,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1152,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              18
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 884,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1268,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1216,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              19
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 948,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1140,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1280,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              20
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1012,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1012,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1344,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              21
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1076,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 885,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 319,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1408,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              22
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1140,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 768,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 308,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1472,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              23
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1204,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 660,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 288,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1536,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              24
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1268,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 560,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 260,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1600,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              25
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1332,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 467,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 226,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1663,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              26
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1396,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 320,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 380,
+                "Colors": [
+                  4278190080
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 2,
+                "Duration": 196,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 4,
+                "Tempo": 64,
+                "Duration": 1716,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 19,
+        "Description": "Static Blue",
+        "Capabilities": {
+          "SupportLevel": 2,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278251760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278251760
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 22,
+        "Description": "Rainbow Wave Touchpad",
+        "Capabilities": {
+          "SupportLevel": 1,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            1000,
+            3000,
+            5000
+          ],
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294901760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              31
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              32
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              33
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              34
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              35
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              36
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              37
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              38
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              39
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              }
+            ]
+          },
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              40
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4288679944
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4293922816
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4291833856
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4289744896
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4281389056
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278251536
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278243408
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4278227088
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4283433168
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 10,
+                "Duration": 285,
+                "Colors": [
+                  4287627344
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 24,
+        "Description": "Aurora",
+        "Capabilities": {
+          "SupportLevel": 11,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": true,
+          "SupportedDurations": [
+            60,
+            90,
+            120
+          ],
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 5,
+        "Duration": 90,
+        "Colors": [
+          4278191581,
+          4284416220,
+          4278251178
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 32,
+        "Description": "Gradient",
+        "Capabilities": {
+          "SupportLevel": 3,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 2,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278251178,
+          4281991388
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": null
+      },
+      {
+        "ID": 91,
+        "Description": "AC - Sleep",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278251760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 92,
+        "Description": "AC - Fully Charge",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278251760
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278251760
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 93,
+        "Description": "AC - Charging",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4278251760,
+          4294940928
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278251760
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4294940928
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 94,
+        "Description": "DC - Sleep",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294940928
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4294940928
+                ]
+              },
+              {
+                "Effect": 1,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4278190080
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 95,
+        "Description": "DC - Working",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294940928
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 4,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4294940928
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "ID": 96,
+        "Description": "DC - Low Battery",
+        "Capabilities": {
+          "SupportLevel": 4,
+          "SupportsBrightnessCtrl": true,
+          "SupportsTempoCtrl": false,
+          "SupportsDurationCtrl": false,
+          "SupportedDurations": null,
+          "NumberOfColorSupported": 0,
+          "SupportedDirections": 0,
+          "SupportsAngleCtrl": false
+        },
+        "Brightness": 100,
+        "Tempo": 1,
+        "Duration": 1,
+        "Colors": [
+          4294940928
+        ],
+        "Direction": 0,
+        "Angle": 0,
+        "Sequences": [
+          {
+            "IsLooped": true,
+            "PlayOnEvent": 0,
+            "LEDs": [
+              27
+            ],
+            "Actions": [
+              {
+                "Effect": 2,
+                "Tempo": 100,
+                "Duration": 1000,
+                "Colors": [
+                  4294940928
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "LightingCapabilities": {
+      "SupportedEffects": 7,
+      "Tempo": [
+        {
+          "Key": "Slow",
+          "Value": 0
+        },
+        {
+          "Key": "Fast",
+          "Value": 1
+        }
+      ],
+      "Duration": [
+        {
+          "Key": "Short",
+          "Value": 0
+        },
+        {
+          "Key": "Medium",
+          "Value": 1
+        },
+        {
+          "Key": "Long",
+          "Value": 2
+        }
+      ],
+      "BrightnessControlLevel": 3,
+      "Brightness": {
+        "Min": 0,
+        "Max": 100,
+        "Step": 10
+      },
+      "Directions": 0,
+      "Angle": {
+        "Min": 0,
+        "Max": 360,
+        "Step": 5
+      },
+      "OnKeyPressSupported": false,
+      "CanChangeBootupAnimation": false,
+      "CustomAnimationsSupport": 3,
+      "IsOverlappingSupported": false
+    }
+  },
+  "MacroInfo": null
+}

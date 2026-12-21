@@ -1,0 +1,12 @@
+[Unit]
+Description=Alienware RGB Studio — Ripristino automatico LED al login e al risveglio
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/alienrgb monitor
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

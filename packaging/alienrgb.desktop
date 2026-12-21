@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Alienware RGB Studio
+GenericName=Controllo LED Alienware
+Comment=Controlla liberamente tutti i 134 LED RGB (tastiera, barra Aurora, touchpad, ventole, logo, power)
+Exec=/usr/bin/alienrgb
+Icon=alienrgb
+Terminal=false
+Categories=Settings;HardwareSettings;Utility;
+Keywords=alienware;rgb;led;luci;tastiera;aurora;awcc;
+StartupWMClass=dev.alienrgb.Studio
